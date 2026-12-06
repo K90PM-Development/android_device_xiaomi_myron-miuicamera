@@ -8,11 +8,11 @@ Subject: [PATCH 5/5] Revert icon to cupid V14.0.2.0.TLCMICM
  * lolipuru: update for myron mipmap
 ---
 
-diff --git a/res/mipmap-anydpi-v26/fb9.xml b/res/mipmap-anydpi-v26/fb9.xml
+diff --git a/res/mipmap-anydpi-v26/fmm.xml b/res/mipmap-anydpi-v26/fmm.xml
 new file mode 100644
 index 000000000..0fd6d72fe
 --- /dev/null
-+++ b/res/mipmap-anydpi-v26/fb9.xml
++++ b/res/mipmap-anydpi-v26/fmm.xml
 @@ -0,0 +1,5 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">

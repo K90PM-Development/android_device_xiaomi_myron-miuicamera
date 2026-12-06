@@ -8,21 +8,23 @@ The rear HAL copies a 1280x960 image into the early YUV buffer. Reading it as
 1:1 crop in the app.
 
 ---
-diff --git a/smali/j9/j1.smali b/smali/j9/j1.smali
---- a/smali/j9/j1.smali
-+++ b/smali/j9/j1.smali
-@@ -1474,7 +1474,7 @@
+
+diff --git a/smali_classes4/n9/p1.smali b/smali_classes4/n9/p1.smali
+index 3152c82..9a29d51 100644
+--- a/smali_classes4/n9/p1.smali
++++ b/smali_classes4/n9/p1.smali
+@@ -1589,7 +1589,7 @@
  .end method
  
- .method public final v(Lj9/h0;Lj9/y0$a;Landroid/os/Handler;)V
--    .locals 3
+ .method public final x(Ln9/i0;Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+-    .locals 4
 +    .locals 5
  
-     invoke-virtual {p0}, Lj9/j1;->e()V
+     invoke-virtual {p0}, Ln9/p1;->f()V
  
-@@ -1490,6 +1490,34 @@
+@@ -1631,6 +1631,44 @@
  
-     iget v2, p1, Lj9/h0;->W:I
+     iget v2, p1, Ln9/i0;->W:I
  
 +    const/16 v3, 0x23
 +
@@ -34,11 +36,21 @@ diff --git a/smali/j9/j1.smali b/smali/j9/j1.smali
 +
 +    if-ne v0, v3, :early_size_ready
 +
-+    iget-object v3, p2, Lj9/y0$a;->a:Lj9/y0;
++    instance-of v3, p2, Ln9/y0;
 +
-+    iget-object v3, v3, Lj9/y0;->E:Lj9/e;
++    if-eqz v3, :early_size_ready
 +
-+    invoke-virtual {v3}, Lj9/e;->y()I
++    move-object v3, p2
++
++    check-cast v3, Ln9/y0;
++
++    iget-object v3, v3, Ln9/y0;->a:Ln9/B0;
++
++    iget-object v3, v3, Ln9/B0;->F:Ln9/f;
++
++    if-eqz v3, :early_size_ready
++
++    invoke-virtual {v3}, Ln9/f;->x()I
 +
 +    move-result v3
 +
@@ -46,12 +58,14 @@ diff --git a/smali/j9/j1.smali b/smali/j9/j1.smali
 +
 +    if-ne v3, v4, :early_size_ready
 +
-+    # Rear HAL uses 1280x960; Qg/f applies the square crop.
++    # Rear HAL uses 1280x960; s7/f applies the square crop.
 +    const/16 v1, 0x500
 +
 +    const/16 v0, 0x3c0
 +
 +    :early_size_ready
-     iget p1, p1, Lj9/h0;->Z:I
+     iget p1, p1, Ln9/i0;->Z:I
  
      invoke-static {v1, v0, v2, p1}, Landroid/media/ImageReader;->newInstance(IIII)Landroid/media/ImageReader;
+-- 
+2.43.0

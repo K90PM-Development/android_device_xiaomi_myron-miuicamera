@@ -7,15 +7,17 @@ Select the watermark model from the hardware region, falling back to
 mod_device when the region is unavailable.
 
 ---
-diff --git a/smali_classes3/Je/b.smali b/smali_classes3/Je/b.smali
---- a/smali_classes3/Je/b.smali
-+++ b/smali_classes3/Je/b.smali
-@@ -5672,11 +5672,42 @@
+
+diff --git a/smali_classes4/Te/b.smali b/smali_classes4/Te/b.smali
+index ce446da..3201b60 100644
+--- a/smali_classes4/Te/b.smali
++++ b/smali_classes4/Te/b.smali
+@@ -6186,12 +6186,43 @@
      return-object p0
  
-     :cond_24
--    invoke-virtual {p0}, LJe/b;->G()Z
-+    sget-object p0, LJe/c;->n:Ljava/lang/String;
+     :cond_25
+-    invoke-virtual {p0}, LTe/b;->H()Z
++    sget-object p0, LTe/c;->n:Ljava/lang/String;
 +
 +    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 +
@@ -29,8 +31,8 @@ diff --git a/smali_classes3/Je/b.smali b/smali_classes3/Je/b.smali
  
      move-result p0
  
-     if-nez p0, :cond_25
-+
+     if-nez p0, :cond_26
+ 
 +    goto :watermark_global
 +
 +    :watermark_region_fallback
@@ -38,7 +40,7 @@ diff --git a/smali_classes3/Je/b.smali b/smali_classes3/Je/b.smali
 +
 +    const-string v3, ""
 +
-+    invoke-static {p0, v3}, Lur/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0, v3}, LVr/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object p0
 +
@@ -48,11 +50,12 @@ diff --git a/smali_classes3/Je/b.smali b/smali_classes3/Je/b.smali
 +
 +    move-result p0
 +
-+    if-eqz p0, :cond_25
++    if-eqz p0, :cond_26
 +
 +    :watermark_global
- 
++
      invoke-virtual {v6, v1}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
  
+     move-result-object p0
 -- 
 2.43.0

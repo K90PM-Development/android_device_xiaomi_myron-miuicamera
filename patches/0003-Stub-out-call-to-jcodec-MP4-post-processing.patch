@@ -6,9 +6,10 @@ Subject: [PATCH 3/5] Stub out call to jcodec MP4 post-processing
 * this seems to be only for MP4 cover tag
 ---
 
-diff --git a/smali_classes2/Pz/e.smali b/smali_classes2/Pz/e.smali
---- a/smali_classes2/Pz/e.smali
-+++ b/smali_classes2/Pz/e.smali
+diff --git a/smali_classes3/oA/d.smali b/smali_classes3/oA/d.smali
+index 6413edc..cc38d70 100644
+--- a/smali_classes3/oA/d.smali
++++ b/smali_classes3/oA/d.smali
 @@ -12,6 +12,8 @@
          }
      .end annotation
@@ -16,7 +17,7 @@ diff --git a/smali_classes2/Pz/e.smali b/smali_classes2/Pz/e.smali
 +    return-void
 +
      :try_start_0
-     new-instance v0, LKz/a;
+     new-instance v0, LjA/a;
  
 -- 
 2.43.0

@@ -5,17 +5,18 @@ Subject: [PATCH 4/5] Stop setting NAL length-prefixed encoder output
 
 ---
 
-diff --git a/smali_classes9/Sp/g.smali b/smali_classes9/Sp/g.smali
---- a/smali_classes9/Sp/g.smali
-+++ b/smali_classes9/Sp/g.smali
+diff --git a/smali_classes11/sq/e.smali b/smali_classes11/sq/e.smali
+index e378d5a..0a817be 100644
+--- a/smali_classes11/sq/e.smali
++++ b/smali_classes11/sq/e.smali
 @@ -800,7 +800,7 @@
  
-     iget-boolean v7, v3, LSp/q;->x:Z
+     iget-boolean v7, v3, Lsq/o;->x:Z
  
 -    if-eqz v7, :cond_1e
 +    goto :cond_1e
  
-     iget v7, v3, LSp/q;->l:I
+     iget v7, v3, Lsq/o;->l:I
  
 -- 
 2.43.0
