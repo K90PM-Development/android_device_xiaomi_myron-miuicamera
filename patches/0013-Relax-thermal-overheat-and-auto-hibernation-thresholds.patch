@@ -1,0 +1,111 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Developer <dev@example.com>
+Date: Tue, 8 Dec 2026 22:39:37 +0600
+Subject: [PATCH] Relax thermal overheat and auto-hibernation thresholds
+
+On SM8850 (myron), libcameraopt maps board_sensor_temp >= 25C to thermalLevel=1 and >= 35C to thermalLevel=2. MiuiCamera's ThermalOverheat fallback (> 0), recording auto-hibernation (>= 2), and slow-motion thermal checks (>= 4 / >= 46C) trigger false overheat alerts and hibernation while the device is cool.
+
+Raise the thermalLevel thresholds in ThermalOverheat, VideoBase, K0, FrameRate, and PerformanceManager to level 6 (>= 47C board sensor), and raise the thermalResult temperature threshold in SlowMotionModule, K0, and FrameRate from 46C to 55C.
+---
+
+diff --git a/smali/I6/q.smali b/smali/I6/q.smali
+index 26facbf..68fa306 100644
+--- a/smali/I6/q.smali
++++ b/smali/I6/q.smali
+@@ -1258,7 +1258,7 @@
+ 
+     iget v12, v9, Lcom/android/camera/c;->b:I
+ 
+-    const/4 v13, 0x4
++    const/4 v13, 0x6
+ 
+     if-lt v12, v13, :cond_17
+ 
+diff --git a/smali/com/android/camera/module/VideoBase.smali b/smali/com/android/camera/module/VideoBase.smali
+index d5e5b28..9f0c0de 100644
+--- a/smali/com/android/camera/module/VideoBase.smali
++++ b/smali/com/android/camera/module/VideoBase.smali
+@@ -8580,7 +8580,7 @@
+ 
+     if-eqz v0, :cond_2
+ 
+-    const/4 v0, 0x2
++    const/4 v0, 0x6
+ 
+     if-lt p1, v0, :cond_2
+ 
+diff --git a/smali/com/android/camera/module/video/SlowMotionModule.smali b/smali/com/android/camera/module/video/SlowMotionModule.smali
+index 14c01f9..392dd11 100644
+--- a/smali/com/android/camera/module/video/SlowMotionModule.smali
++++ b/smali/com/android/camera/module/video/SlowMotionModule.smali
+@@ -2952,7 +2952,7 @@
+ 
+     div-int/lit16 v0, v0, 0x3e8
+ 
+-    const/16 v1, 0x2e
++    const/16 v1, 0x37
+ 
+     if-lt v0, v1, :cond_3
+ 
+diff --git a/smali/e5/w.smali b/smali/e5/w.smali
+index bf04e72..133d278 100644
+--- a/smali/e5/w.smali
++++ b/smali/e5/w.smali
+@@ -2074,7 +2074,7 @@
+ 
+     div-int/lit16 v4, v4, 0x3e8
+ 
+-    const/16 v5, 0x2e
++    const/16 v5, 0x37
+ 
+     if-lt v4, v5, :cond_1
+ 
+@@ -2083,7 +2083,7 @@
+     :cond_1
+     iget v3, v3, Lcom/android/camera/c;->b:I
+ 
+-    const/4 v4, 0x4
++    const/4 v4, 0x6
+ 
+     if-lt v3, v4, :cond_2
+ 
+diff --git a/smali/u6/C0.smali b/smali/u6/C0.smali
+index 9046c04..e8553f7 100644
+--- a/smali/u6/C0.smali
++++ b/smali/u6/C0.smali
+@@ -145,7 +145,9 @@
+ 
+     move-result v0
+ 
+-    if-lez v0, :cond_1
++    const/4 v1, 0x6
++
++    if-lt v0, v1, :cond_1
+ 
+     goto :goto_1
+ 
+diff --git a/smali_classes4/aa/K0.smali b/smali_classes4/aa/K0.smali
+index 7787114..c8b4133 100644
+--- a/smali_classes4/aa/K0.smali
++++ b/smali_classes4/aa/K0.smali
+@@ -3565,7 +3565,7 @@
+ 
+     div-int/lit16 v2, v2, 0x3e8
+ 
+-    const/16 v3, 0x2e
++    const/16 v3, 0x37
+ 
+     const/4 v4, 0x1
+ 
+@@ -3583,7 +3583,7 @@
+ 
+     iget v1, v1, Lcom/android/camera/c;->b:I
+ 
+-    const/4 v2, 0x4
++    const/4 v2, 0x6
+ 
+     if-lt v1, v2, :cond_2
+ 
+-- 
+2.56.1
+
