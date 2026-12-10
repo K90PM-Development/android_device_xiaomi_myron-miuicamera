@@ -27,6 +27,8 @@ index 5c3fd6e..a9b638e 100644
      goto/16 :goto_27
  
 +    :refresh_final_thumbnail
++    move-object v6, v2
++
 +    move-object/from16 v3, v26
 +
 +    invoke-static {v3, v1, v13, v5}, Lcom/android/camera/compat/FinalThumbnailUpdater;->refresh(Ln7/A;Ldi/s;Landroid/net/Uri;Lgi/e;)V
