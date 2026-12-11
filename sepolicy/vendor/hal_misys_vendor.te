@@ -11,3 +11,7 @@ allow hal_misys_vendor mnt_vendor_file:dir search;
 allow hal_misys_vendor vendor_camera_data_file:dir create_dir_perms;
 allow hal_misys_vendor vendor_camera_data_file:file create_file_perms;
 allow hal_misys_vendor appdomain:fd use;
+
+allow platform_app_all hal_misys_vendor_service:service_manager find;
+binder_call(platform_app_all, hal_misys_vendor)
+binder_call(hal_misys_vendor, platform_app_all)
