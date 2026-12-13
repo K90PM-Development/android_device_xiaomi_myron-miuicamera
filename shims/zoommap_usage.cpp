@@ -7,15 +7,26 @@
 #define LOG_TAG "MiuiCameraZoomMap"
 
 #include <cinttypes>
+#include <com_android_graphics_libgui_flags.h>
 #include <hardware/gralloc.h>
 #include <jni.h>
 #include <log/log.h>
+#if COM_ANDROID_GRAPHICS_LIBGUI_FLAGS(WB_SURFACETEXTURE)
+#include <surfacetexture/SurfaceTexture.h>
+#else
 #include <surfacetexture/LegacySurfaceTexture.h>
+#endif
 #include <utils/Errors.h>
 #include <utils/StrongPointer.h>
 
 namespace android {
-sp<LegacySurfaceTexture> SurfaceTexture_getSurfaceTexture(JNIEnv* env, jobject thiz);
+#if COM_ANDROID_GRAPHICS_LIBGUI_FLAGS(WB_SURFACETEXTURE)
+using SurfaceTextureType = SurfaceTexture;
+#else
+using SurfaceTextureType = LegacySurfaceTexture;
+#endif
+extern bool android_SurfaceTexture_isInstanceOf(JNIEnv* env, jobject thiz);
+sp<SurfaceTextureType> SurfaceTexture_getSurfaceTexture(JNIEnv* env, jobject thiz);
 }
 
 namespace {
@@ -28,7 +39,8 @@ constexpr uint64_t kZoomMapUsage =
 extern "C" JNIEXPORT jint JNICALL
 Java_com_android_camera_compat_ZoomMapUsage_setCameraOutputUsage(
         JNIEnv* env, jclass, jobject javaSurfaceTexture) {
-    if (javaSurfaceTexture == nullptr) {
+    if (javaSurfaceTexture == nullptr ||
+        !android::android_SurfaceTexture_isInstanceOf(env, javaSurfaceTexture)) {
         return android::BAD_VALUE;
     }
 

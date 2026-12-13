@@ -4,10 +4,10 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-cc_library {
+cc_library_shared {
     name: "libgui_shim_miuicamera",
+    compile_multilib: "64",
     srcs: [
-        "libgui_shim_miuicamera.c",
         "lock_image.cpp",
         "zoommap_usage.cpp",
     ],
