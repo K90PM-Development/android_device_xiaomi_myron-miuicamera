@@ -12,7 +12,7 @@ allow miuicamera_app hal_misys_vendor_service:service_manager find;
 allow miuicamera_app hal_postprocservice_service:service_manager find;
 
 allow miuicamera_app adsprpcd_file:dir { getattr open read search };
-allow miuicamera_app vendor_camera_data_file:dir { append map r_dir_perms write };
+allow miuicamera_app vendor_camera_data_file:dir { r_dir_perms write };
 allow miuicamera_app vendor_camera_data_file:file { getattr open read };
 typeattribute vendor_miev_device mlstrustedobject;
 allow miuicamera_app vendor_miev_device:chr_file { open write };
