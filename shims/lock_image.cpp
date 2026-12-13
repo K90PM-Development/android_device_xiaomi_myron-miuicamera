@@ -8,6 +8,7 @@
 #include <utils/Errors.h>
 
 #include <cstddef>
+#include <unistd.h>
 #include <utility>
 
 namespace android {
@@ -39,10 +40,17 @@ status_t lockImageFromBuffer(sp<GraphicBuffer> buffer, uint32_t usage,
     }
 
     android_ycbcr ycbcr{};
-    buffer->lockAsyncYCbCr(usage, rect, &ycbcr, fenceFd);
+    const int fallbackFenceFd = fenceFd >= 0 ? dup(fenceFd) : -1;
+    const status_t ycbcrResult = buffer->lockAsyncYCbCr(usage, rect, &ycbcr, fenceFd);
+    const bool lockedYCbCr = (ycbcrResult == OK && ycbcr.y != nullptr);
     void* data = ycbcr.y;
-    if (data == nullptr) {
-        const status_t result = buffer->lockAsync(usage, rect, &data, fenceFd);
+    if (lockedYCbCr) {
+        if (fallbackFenceFd >= 0) {
+            close(fallbackFenceFd);
+        }
+    } else {
+        ycbcr = {};
+        const status_t result = buffer->lockAsync(usage, rect, &data, fallbackFenceFd);
         if (result != OK) {
             return result;
         }
@@ -52,9 +60,9 @@ status_t lockImageFromBuffer(sp<GraphicBuffer> buffer, uint32_t usage,
     output->width = buffer->getWidth();
     output->height = buffer->getHeight();
     output->format = buffer->getPixelFormat();
-    output->flexFormat = HAL_PIXEL_FORMAT_YCbCr_420_888;
-    output->stride = ycbcr.y != nullptr ? static_cast<uint32_t>(ycbcr.ystride)
-                                      : buffer->getStride();
+    output->flexFormat = lockedYCbCr ? HAL_PIXEL_FORMAT_YCbCr_420_888 : buffer->getPixelFormat();
+    output->stride = lockedYCbCr ? static_cast<uint32_t>(ycbcr.ystride)
+                                 : buffer->getStride();
     output->dataCb = static_cast<uint8_t*>(ycbcr.cb);
     output->dataCr = static_cast<uint8_t*>(ycbcr.cr);
     output->chromaStride = static_cast<uint32_t>(ycbcr.cstride);
