@@ -1,5 +1,2 @@
-# Camera
-ro.hardware.camera=xiaomi
-persist.sys.miui.camera.cameramind.supported=true
-persist.sys.miui.camera.quickcamera.supported=true
-persist.sys.miui.cameraopt.debug=true
+# Framework allowlists
+persist.vendor.camera.privapp.list=com.android.camera,org.lineageos.aperture
