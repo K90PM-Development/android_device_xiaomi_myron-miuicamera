@@ -8,10 +8,14 @@ binder_use(hal_misys_vendor)
 
 allow hal_misys_vendor hal_misys_vendor_service:service_manager { add find };
 allow hal_misys_vendor mnt_vendor_file:dir search;
+allow hal_misys_vendor vendor_data_file:dir search;
+allow hal_misys_vendor camera_persist_file:dir r_dir_perms;
+allow hal_misys_vendor camera_persist_file:file r_file_perms;
 allow hal_misys_vendor vendor_camera_data_file:dir create_dir_perms;
 allow hal_misys_vendor vendor_camera_data_file:file create_file_perms;
 allow hal_misys_vendor appdomain:fd use;
+allow hal_misys_vendor appdomain_tmpfs:file rw_file_perms;
 
-allow platform_app_all hal_misys_vendor_service:service_manager find;
-binder_call(platform_app_all, hal_misys_vendor)
-binder_call(hal_misys_vendor, platform_app_all)
+allow miuicamera_app hal_misys_vendor_service:service_manager find;
+binder_call(miuicamera_app, hal_misys_vendor)
+binder_call(hal_misys_vendor, miuicamera_app)

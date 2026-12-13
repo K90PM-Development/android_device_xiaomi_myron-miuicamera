@@ -7,6 +7,7 @@
 #include <cstring>
 #include <filesystem>
 #include <memory>
+#include <string_view>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <fcntl.h>
@@ -19,17 +20,51 @@ using android::base::unique_fd;
 
 namespace {
 
+constexpr char kCameraDataRoot[] = "/data/vendor/camera";
+constexpr char kCameraPersistRoot[] = "/mnt/vendor/persist/camera";
 constexpr char kWatermarkDirectory[] = "/data/vendor/camera/watermarks";
+constexpr int64_t kMaxReadBufferSize = 8 * 1024 * 1024;
+constexpr int kMaxRepairDepth = 8;
+
+bool hasParentTraversal(std::string_view input) {
+    for (const auto& part : std::filesystem::path(input)) {
+        if (part == "..") {
+            return true;
+        }
+    }
+    return false;
+}
 
 std::string filePath(const std::string& path, const std::string& file = "") {
-    return std::filesystem::path(file.empty() ? path : path + "/" + file)
-            .lexically_normal().string();
+    if (path.empty() || path[0] != '/' || hasParentTraversal(path) || hasParentTraversal(file)) {
+        return "";
+    }
+    std::filesystem::path combined = file.empty() ? std::filesystem::path(path)
+                                                  : std::filesystem::path(path) / file;
+    return combined.lexically_normal().string();
+}
+
+bool isUnderRoot(const std::string& path, std::string_view root) {
+    if (path == root) {
+        return true;
+    }
+    return path.size() > root.size() &&
+           path.compare(0, root.size(), root) == 0 &&
+           path[root.size()] == '/';
+}
+
+bool isAllowedPath(const std::string& path, bool writeAccess) {
+    if (path.empty()) {
+        return false;
+    }
+    if (isUnderRoot(path, kCameraDataRoot)) {
+        return true;
+    }
+    return !writeAccess && isUnderRoot(path, kCameraPersistRoot);
 }
 
 bool isWatermarkPath(const std::string& path) {
-    return path == kWatermarkDirectory ||
-           path.compare(0, sizeof(kWatermarkDirectory),
-                        std::string(kWatermarkDirectory) + "/") == 0;
+    return isUnderRoot(path, kWatermarkDirectory);
 }
 
 ScopedAStatus ioError(const std::string& operation, const std::string& path, int error = errno) {
@@ -52,7 +87,8 @@ bool repairWatermarkPath(const std::string& path) {
     return fstat(fd, &st) == 0 && setWatermarkMode(fd, S_ISDIR(st.st_mode));
 }
 
-void repairWatermarkDirectory(int parentFd, const char* name) {
+void repairWatermarkDirectory(int parentFd, const char* name, int depth = 0) {
+    if (depth > kMaxRepairDepth) return;
     unique_fd fd(openat(parentFd, name, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW));
     if (!fd.ok()) {
         if (errno != ENOENT) PLOG(ERROR) << "Open watermark directory " << name;
@@ -78,7 +114,7 @@ void repairWatermarkDirectory(int parentFd, const char* name) {
             continue;
         }
         if (S_ISDIR(st.st_mode)) {
-            repairWatermarkDirectory(dirfd(dir.get()), entry->d_name);
+            repairWatermarkDirectory(dirfd(dir.get()), entry->d_name, depth + 1);
         } else if (S_ISREG(st.st_mode)) {
             unique_fd file(openat(dirfd(dir.get()), entry->d_name,
                                   O_RDONLY | O_CLOEXEC | O_NOFOLLOW));
@@ -108,7 +144,8 @@ ScopedAStatus writeFile(const std::string& path, Writer writer) {
     const bool watermark = isWatermarkPath(path);
     std::string temporaryPath = path + ".tmp.XXXXXX";
     unique_fd fd(watermark ? mkostemp(temporaryPath.data(), O_CLOEXEC)
-                          : open(path.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0664));
+                           : open(path.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC | O_NOFOLLOW,
+                                  0664));
     if (!fd.ok()) return ioError("Open output", path);
     if ((watermark && !setWatermarkMode(fd, false)) || !writer(fd)) {
         const int error = errno;
@@ -131,6 +168,10 @@ MiSysImpl::MiSysImpl() {
 
 ScopedAStatus MiSysImpl::IsExists(const std::string& path, const std::string& file, bool* _aidl_return) {
     const std::string fullPath = filePath(path, file);
+    if (!isAllowedPath(fullPath, false)) {
+        *_aidl_return = false;
+        return ioError("Unauthorized path", path, EACCES);
+    }
     *_aidl_return = (access(fullPath.c_str(), F_OK) == 0);
     if (*_aidl_return && isWatermarkPath(fullPath)) {
         repairWatermarkPath(fullPath);
@@ -144,8 +185,20 @@ ScopedAStatus MiSysImpl::MiSysCreateFolder(const std::string& path, const std::s
 
 ScopedAStatus MiSysImpl::MiSysCreateFolderMode(const std::string& path, const std::string& folder, int32_t perm) {
     const std::string fullPath = filePath(path, folder);
-    if (mkdir(fullPath.c_str(), perm) != 0 && errno != EEXIST) {
-        return ioError("Create directory", fullPath);
+    if (!isAllowedPath(fullPath, true)) {
+        return ioError("Unauthorized path", path, EACCES);
+    }
+    if (mkdir(fullPath.c_str(), perm) != 0) {
+        if (errno != EEXIST) {
+            return ioError("Create directory", fullPath);
+        }
+        struct stat st;
+        if (lstat(fullPath.c_str(), &st) != 0) {
+            return ioError("Stat directory", fullPath);
+        }
+        if (!S_ISDIR(st.st_mode)) {
+            return ioError("Not a directory", fullPath, ENOTDIR);
+        }
     }
     if (!repairWatermarkPath(fullPath)) return ioError("Set permissions", fullPath);
     return ScopedAStatus::ok();
@@ -153,6 +206,9 @@ ScopedAStatus MiSysImpl::MiSysCreateFolderMode(const std::string& path, const st
 
 ScopedAStatus MiSysImpl::MiSysWriteBuffer(const std::string& path, const std::string& file, const std::vector<uint8_t>& buf, int64_t len) {
     const std::string fullPath = filePath(path, file);
+    if (!isAllowedPath(fullPath, true)) {
+        return ioError("Unauthorized path", path, EACCES);
+    }
     if (len < 0 || static_cast<uint64_t>(len) > buf.size()) {
         return ioError("Invalid buffer length", fullPath, EINVAL);
     }
@@ -160,21 +216,40 @@ ScopedAStatus MiSysImpl::MiSysWriteBuffer(const std::string& path, const std::st
 }
 
 ScopedAStatus MiSysImpl::MiSysReadBuffer(const std::string& path, const std::string& file, std::vector<uint8_t>* _aidl_return) {
-    std::string fullPath = path + "/" + file;
-    int fd = open(fullPath.c_str(), O_RDONLY);
-    if (fd >= 0) {
-        struct stat st;
-        if (fstat(fd, &st) == 0 && st.st_size > 0) {
-            _aidl_return->resize(st.st_size);
-            read(fd, _aidl_return->data(), st.st_size);
+    _aidl_return->clear();
+    const std::string fullPath = filePath(path, file);
+    if (!isAllowedPath(fullPath, false)) {
+        return ioError("Unauthorized path", path, EACCES);
+    }
+    unique_fd fd(open(fullPath.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW));
+    if (!fd.ok()) {
+        return (errno == ENOENT) ? ScopedAStatus::ok() : ioError("Open input", fullPath);
+    }
+    struct stat st;
+    if (fstat(fd, &st) != 0) {
+        return ioError("Stat input", fullPath);
+    }
+    if (!S_ISREG(st.st_mode)) {
+        return ioError("Not a regular file", fullPath, EINVAL);
+    }
+    if (st.st_size < 0 || st.st_size > kMaxReadBufferSize) {
+        return ioError("File too large", fullPath, EFBIG);
+    }
+    if (st.st_size > 0) {
+        _aidl_return->resize(st.st_size);
+        if (!android::base::ReadFully(fd, _aidl_return->data(), st.st_size)) {
+            _aidl_return->clear();
+            return ioError("Read input", fullPath);
         }
-        close(fd);
     }
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus MiSysImpl::WriteToFile(const Ashmem& block, const std::string& path, const std::string& file, int64_t size) {
     const std::string fullPath = filePath(path, file);
+    if (!isAllowedPath(fullPath, true)) {
+        return ioError("Unauthorized path", path, EACCES);
+    }
     if (block.fd.get() < 0 || size < 0 || size > block.size) {
         return ioError("Invalid shared memory", fullPath, EINVAL);
     }
@@ -182,56 +257,106 @@ ScopedAStatus MiSysImpl::WriteToFile(const Ashmem& block, const std::string& pat
 }
 
 ScopedAStatus MiSysImpl::ReadFromFile(const Ashmem& block, const std::string& path, const std::string& file) {
-    std::string fullPath = path + "/" + file;
-    int srcFd = open(fullPath.c_str(), O_RDONLY);
-    int dstFd = block.fd.get();
-    if (srcFd >= 0 && dstFd >= 0) {
-        char buffer[8192];
-        ssize_t bytesRead;
-        while ((bytesRead = read(srcFd, buffer, sizeof(buffer))) > 0) {
-            write(dstFd, buffer, bytesRead);
-        }
-        close(srcFd);
+    const std::string fullPath = filePath(path, file);
+    if (!isAllowedPath(fullPath, false)) {
+        return ioError("Unauthorized path", path, EACCES);
+    }
+    const int dstFd = block.fd.get();
+    if (dstFd < 0 || block.size < 0) {
+        return ioError("Invalid shared memory", fullPath, EINVAL);
+    }
+    unique_fd srcFd(open(fullPath.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW));
+    if (!srcFd.ok()) {
+        return ioError("Open input", fullPath);
+    }
+    struct stat st;
+    if (fstat(srcFd, &st) != 0) {
+        return ioError("Stat input", fullPath);
+    }
+    if (!S_ISREG(st.st_mode)) {
+        return ioError("Not a regular file", fullPath, EINVAL);
+    }
+    if (st.st_size < 0 || st.st_size > block.size) {
+        return ioError("Shared memory buffer too small", fullPath, ENOSPC);
+    }
+    if (lseek(dstFd, 0, SEEK_SET) < 0) {
+        return ioError("Seek shared memory", fullPath);
+    }
+    if (!copyBytes(srcFd, dstFd, st.st_size)) {
+        return ioError("Copy to shared memory", fullPath);
     }
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus MiSysImpl::EraseFileOrDirectory(const std::string& path, const std::string& file) {
-    std::string fullPath = path + "/" + file;
-    unlink(fullPath.c_str());
-    rmdir(fullPath.c_str());
+    const std::string fullPath = filePath(path, file);
+    if (!isAllowedPath(fullPath, true) || fullPath == kCameraDataRoot) {
+        return ioError("Unauthorized path", path, EACCES);
+    }
+    std::error_code ec;
+    std::filesystem::remove_all(fullPath, ec);
+    if (ec) {
+        return ioError("Erase path", fullPath, ec.value());
+    }
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus MiSysImpl::GetFileSize(const std::string& path, const std::string& file, int64_t* _aidl_return) {
-    std::string fullPath = path + "/" + file;
+    const std::string fullPath = filePath(path, file);
+    if (!isAllowedPath(fullPath, false)) {
+        *_aidl_return = 0;
+        return ioError("Unauthorized path", path, EACCES);
+    }
     struct stat st;
-    *_aidl_return = (stat(fullPath.c_str(), &st) == 0) ? st.st_size : 0;
+    *_aidl_return = (lstat(fullPath.c_str(), &st) == 0 && S_ISREG(st.st_mode)) ? st.st_size : 0;
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus MiSysImpl::DirListFiles(const std::string& path, std::vector<FileInfo>* _aidl_return) {
-    DIR* dir = opendir(path.c_str());
-    if (dir) {
-        struct dirent* entry;
-        while ((entry = readdir(dir)) != nullptr) {
-            if (entry->d_name[0] != '.') {
-                FileInfo info;
-                info.name = entry->d_name;
-                _aidl_return->push_back(info);
-            }
+    const std::string fullPath = filePath(path);
+    if (!isAllowedPath(fullPath, false)) {
+        return ioError("Unauthorized path", path, EACCES);
+    }
+    DIR* rawDir = opendir(fullPath.c_str());
+    if (!rawDir) {
+        return (errno == ENOENT) ? ScopedAStatus::ok() : ioError("Open directory", fullPath);
+    }
+    std::unique_ptr<DIR, decltype(&closedir)> dir(rawDir, closedir);
+    while (dirent* entry = readdir(dir.get())) {
+        if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
+        FileInfo info;
+        info.name = entry->d_name;
+        struct stat st;
+        if (fstatat(dirfd(dir.get()), entry->d_name, &st, AT_SYMLINK_NOFOLLOW) == 0) {
+            info.mtime = st.st_mtime;
+            info.fileSize = S_ISREG(st.st_mode) ? st.st_size : 0;
         }
-        closedir(dir);
+        _aidl_return->push_back(std::move(info));
     }
     return ScopedAStatus::ok();
 }
 
 ScopedAStatus MiSysImpl::CopyFile(const std::string& inpath, const std::string& outpath) {
-    unique_fd src(open(inpath.c_str(), O_RDONLY | O_CLOEXEC));
-    if (!src.ok()) return ioError("Open input", inpath);
+    const std::string srcPath = filePath(inpath);
+    const std::string dstPath = filePath(outpath);
+    if (!isAllowedPath(srcPath, false)) {
+        return ioError("Unauthorized input path", inpath, EACCES);
+    }
+    if (!isAllowedPath(dstPath, true)) {
+        return ioError("Unauthorized output path", outpath, EACCES);
+    }
+    unique_fd src(open(srcPath.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW));
+    if (!src.ok()) return ioError("Open input", srcPath);
     struct stat st;
-    if (fstat(src, &st) != 0) return ioError("Stat input", inpath);
-    return writeFile(filePath(outpath), [&](int dst) { return copyBytes(src, dst, st.st_size); });
+    if (fstat(src, &st) != 0) return ioError("Stat input", srcPath);
+    if (!S_ISREG(st.st_mode)) return ioError("Not a regular file", srcPath, EINVAL);
+
+    struct stat dstSt;
+    if (lstat(dstPath.c_str(), &dstSt) == 0 &&
+        st.st_dev == dstSt.st_dev && st.st_ino == dstSt.st_ino) {
+        return ScopedAStatus::ok();
+    }
+    return writeFile(dstPath, [&](int dst) { return copyBytes(src, dst, st.st_size); });
 }
 
 } // namespace aidl::vendor::xiaomi::hardware::misys::common

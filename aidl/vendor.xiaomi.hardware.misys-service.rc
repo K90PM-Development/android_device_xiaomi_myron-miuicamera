@@ -2,4 +2,3 @@ service vendor.misys-service /vendor/bin/hw/vendor.xiaomi.hardware.misys-service
     class hal
     user camera
     group camera system
-    seclabel u:r:hal_camera_default:s0
