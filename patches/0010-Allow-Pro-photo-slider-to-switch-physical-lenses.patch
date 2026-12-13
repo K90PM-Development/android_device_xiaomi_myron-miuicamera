@@ -51,14 +51,16 @@ diff --git a/smali_classes4/l9/E.smali b/smali_classes4/l9/E.smali
 index 1000dd5..1963fee 100644
 --- a/smali_classes4/l9/E.smali
 +++ b/smali_classes4/l9/E.smali
-@@ -3,6 +3,12 @@
+@@ -3,6 +3,14 @@
  .source "SourceFile"
  
  
 +# instance fields
 +.field public volatile proZoomSwitchPending:Z
 +
-+.field public proZoomSwitchCamera:I
++.field public volatile proZoomSwitchCamera:I
++
++.field public volatile proZoomSwitchTime:J
 +
 +
  # virtual methods
@@ -95,7 +97,7 @@ new file mode 100644
 index 0000000..1f0025a
 --- /dev/null
 +++ b/smali_classes8/com/android/camera/compat/ProPhotoZoom.smali
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,96 @@
 +.class public final Lcom/android/camera/compat/ProPhotoZoom;
 +.super Ljava/lang/Object;
 +
@@ -116,6 +118,7 @@ index 0000000..1f0025a
 +    invoke-virtual {v1, v2}, Lii/b;->x(Ljava/lang/Class;)Ljava/lang/Object;
 +    move-result-object v1
 +    check-cast v1, Ls2/U;
++    if-eqz v1, :done
 +    invoke-virtual {v1, p0}, Ls2/U;->getComponentValue(I)Ljava/lang/String;
 +    move-result-object v1
 +    const-string v2, "JPEG"
@@ -143,6 +146,7 @@ index 0000000..1f0025a
 +    if-eqz v2, :done
 +    invoke-static {p2}, Lcom/android/camera/data/data/j;->m(I)Lw2/z0;
 +    move-result-object v1
++    if-eqz v1, :done
 +    iget-object v1, v1, Lw2/z0;->e:Landroid/util/Range;
 +    invoke-virtual {v2, v1}, Landroid/util/Range;->equals(Ljava/lang/Object;)Z
 +    move-result v0
@@ -151,7 +155,7 @@ index 0000000..1f0025a
 +.end method
 +
 +.method public static switchLens(Ll9/E;FF)Z
-+    .locals 4
++    .locals 10
 +    iget-object v0, p0, Lk9/h;->b:Ljava/lang/ref/WeakReference;
 +    invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
 +    move-result-object v0
@@ -164,14 +168,24 @@ index 0000000..1f0025a
 +    move-result-object v1
 +    if-eqz v1, :done
 +    iget v1, v1, Ln9/a;->a:I
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v4
 +    iget-boolean v3, p0, Ll9/E;->proZoomSwitchPending:Z
 +    if-eqz v3, :switch
 +    iget v3, p0, Ll9/E;->proZoomSwitchCamera:I
 +    if-ne v1, v3, :switch
++    iget-wide v6, p0, Ll9/E;->proZoomSwitchTime:J
++    sub-long v6, v4, v6
++    const-wide/16 v8, 0x5dc
++    cmp-long v3, v6, v8
++    if-gez v3, :clear_pending
 +    const/4 v2, 0x1
 +    return v2
++    :clear_pending
++    iput-boolean v2, p0, Ll9/E;->proZoomSwitchPending:Z
 +    :switch
 +    iput v1, p0, Ll9/E;->proZoomSwitchCamera:I
++    iput-wide v4, p0, Ll9/E;->proZoomSwitchTime:J
 +    const/4 v3, 0x1
 +    iput-boolean v3, p0, Ll9/E;->proZoomSwitchPending:Z
 +    invoke-static {p1, p2, v2, v1, v0}, Lk9/h;->i9(FFIILcom/android/camera/module/X;)Z
