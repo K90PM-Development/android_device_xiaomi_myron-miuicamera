@@ -21,6 +21,7 @@ allow miuicamera_app proc_pressure_cpu:file r_file_perms;
 allow miuicamera_app proc_pressure_io:file r_file_perms;
 allow miuicamera_app proc_pressure_mem:file r_file_perms;
 allow miuicamera_app self:qipcrtr_socket { create getattr read write setopt };
+dontaudit miuicamera_app vendor_qdsp_device:chr_file open;
 
 # Properties
 get_prop(miuicamera_app, vendor_audio_prop)
