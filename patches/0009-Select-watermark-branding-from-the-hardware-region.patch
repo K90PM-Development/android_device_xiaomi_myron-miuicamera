@@ -1,24 +1,22 @@
-From e3ea9244d7e6625aea17eb6e9240128df69eb106 Mon Sep 17 00:00:00 2001
-From: lolipuru <banstellazz@gmail.com>
-Date: Thu, 10 Dec 2026 17:51:24 +0700
-Subject: [PATCH 11/16] Select watermark branding from the hardware region
+From b4a838dafec088b2cfbced0deaec58956e959c8c Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:07 +0600
+Subject: [PATCH 09/15] Select watermark branding from the hardware region
 
-Select the watermark model from the hardware region, falling back to
-mod_device when the region is unavailable.
 ---
- smali_classes4/Te/c.smali | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
+ smali_classes4/Te/b.smali | 33 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/smali_classes4/Te/c.smali b/smali_classes4/Te/c.smali
-index f5bf819b..4495478b 100644
---- a/smali_classes4/Te/c.smali
-+++ b/smali_classes4/Te/c.smali
-@@ -6210,12 +6210,42 @@
+diff --git a/smali_classes4/Te/b.smali b/smali_classes4/Te/b.smali
+index ce446da..3201b60 100644
+--- a/smali_classes4/Te/b.smali
++++ b/smali_classes4/Te/b.smali
+@@ -6186,12 +6186,43 @@
      return-object p0
  
      :cond_25
--    invoke-virtual {p0}, LTe/c;->H()Z
-+    sget-object p0, LTe/d;->n:Ljava/lang/String;
+-    invoke-virtual {p0}, LTe/b;->H()Z
++    sget-object p0, LTe/c;->n:Ljava/lang/String;
 +
 +    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 +
@@ -41,7 +39,7 @@ index f5bf819b..4495478b 100644
 +
 +    const-string v3, ""
 +
-+    invoke-static {p0, v3}, LWr/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0, v3}, LVr/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object p0
 +
@@ -54,9 +52,7 @@ index f5bf819b..4495478b 100644
 +    if-eqz p0, :cond_26
 +
 +    :watermark_global
++
      invoke-virtual {v6, v1}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
  
      move-result-object p0
--- 
-2.56.0
-

@@ -1,8 +1,8 @@
-From 0573166b6b952c44157128559ee32a04c9d3c4e1 Mon Sep 17 00:00:00 2001
-From: lolipuru <banstellazz@gmail.com>
-Date: Thu, 10 Dec 2026 11:24:02 +0700
-Subject: [PATCH 13/16] add proper slice-height support when
- QOMX_COLOR_FormatYUV420PackedSemiPlanar32m is uses
+From 9c5cd6f9dbdf32a998c3f49cdecf5201214cc8b0 Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:07 +0600
+Subject: [PATCH 11/15] add proper slice-height support when
+ QOMX_COLOR_FormatYUV420SemiPlanar is used
 
 ---
  .../camera/compat/SlowMoEncoderHelper.smali   | 561 ++++++++++++++++++
@@ -13,13 +13,13 @@ Subject: [PATCH 13/16] add proper slice-height support when
  ...iaomiAlgoEncoderAsync$CustomCallback.smali |  58 +-
  .../XiaomiAlgoEncoderAsync.smali              |  16 +
  7 files changed, 665 insertions(+), 90 deletions(-)
- create mode 100644 smali_classes11/com/android/camera/compat/SlowMoEncoderHelper.smali
+ create mode 100644 smali_classes3/com/android/camera/compat/SlowMoEncoderHelper.smali
 
-diff --git a/smali_classes11/com/android/camera/compat/SlowMoEncoderHelper.smali b/smali_classes11/com/android/camera/compat/SlowMoEncoderHelper.smali
+diff --git a/smali_classes3/com/android/camera/compat/SlowMoEncoderHelper.smali b/smali_classes3/com/android/camera/compat/SlowMoEncoderHelper.smali
 new file mode 100644
-index 00000000..6c65353b
+index 0000000..6c65353
 --- /dev/null
-+++ b/smali_classes11/com/android/camera/compat/SlowMoEncoderHelper.smali
++++ b/smali_classes3/com/android/camera/compat/SlowMoEncoderHelper.smali
 @@ -0,0 +1,561 @@
 +.class public Lcom/android/camera/compat/SlowMoEncoderHelper;
 +.super Ljava/lang/Object;
@@ -583,7 +583,7 @@ index 00000000..6c65353b
 +    return-void
 +.end method
 diff --git a/smali_classes4/com/miui/extravideo/common/MediaEncoderAsync$CustomCallback.smali b/smali_classes4/com/miui/extravideo/common/MediaEncoderAsync$CustomCallback.smali
-index c08b0ab4..971e8dd5 100644
+index c08b0ab..971e8dd 100644
 --- a/smali_classes4/com/miui/extravideo/common/MediaEncoderAsync$CustomCallback.smali
 +++ b/smali_classes4/com/miui/extravideo/common/MediaEncoderAsync$CustomCallback.smali
 @@ -83,7 +83,7 @@
@@ -672,7 +672,7 @@ index c08b0ab4..971e8dd5 100644
      return-void
  
 diff --git a/smali_classes4/com/miui/extravideo/common/MediaEncoderAsync.smali b/smali_classes4/com/miui/extravideo/common/MediaEncoderAsync.smali
-index 5119b074..23492bf1 100644
+index 5119b07..23492bf 100644
 --- a/smali_classes4/com/miui/extravideo/common/MediaEncoderAsync.smali
 +++ b/smali_classes4/com/miui/extravideo/common/MediaEncoderAsync.smali
 @@ -250,6 +250,22 @@
@@ -699,7 +699,7 @@ index 5119b074..23492bf1 100644
      .locals 2
  
 diff --git a/smali_classes4/com/miui/extravideo/common/MediaParamsHolder.smali b/smali_classes4/com/miui/extravideo/common/MediaParamsHolder.smali
-index f5e1e030..8e6ed77d 100644
+index f5e1e03..8e6ed77 100644
 --- a/smali_classes4/com/miui/extravideo/common/MediaParamsHolder.smali
 +++ b/smali_classes4/com/miui/extravideo/common/MediaParamsHolder.smali
 @@ -89,12 +89,30 @@
@@ -746,7 +746,7 @@ index f5e1e030..8e6ed77d 100644
  
      return-void
 diff --git a/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/MediaParamsHolder.smali b/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/MediaParamsHolder.smali
-index 6f10f5d9..75ae9008 100644
+index 6f10f5d..75ae900 100644
 --- a/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/MediaParamsHolder.smali
 +++ b/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/MediaParamsHolder.smali
 @@ -81,12 +81,30 @@
@@ -793,7 +793,7 @@ index 6f10f5d9..75ae9008 100644
  
      return-void
 diff --git a/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/XiaomiAlgoEncoderAsync$CustomCallback.smali b/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/XiaomiAlgoEncoderAsync$CustomCallback.smali
-index f0cd68c3..450cafad 100644
+index f0cd68c..450cafa 100644
 --- a/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/XiaomiAlgoEncoderAsync$CustomCallback.smali
 +++ b/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/XiaomiAlgoEncoderAsync$CustomCallback.smali
 @@ -85,7 +85,7 @@
@@ -882,7 +882,7 @@ index f0cd68c3..450cafad 100644
      return-void
  
 diff --git a/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/XiaomiAlgoEncoderAsync.smali b/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/XiaomiAlgoEncoderAsync.smali
-index cdadd07c..87402f68 100644
+index 3008a13..05d76f1 100644
 --- a/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/XiaomiAlgoEncoderAsync.smali
 +++ b/smali_classes4/com/miui/extravideoxmalgo/xaiomiAlogMedia/XiaomiAlgoEncoderAsync.smali
 @@ -356,6 +356,22 @@
@@ -908,6 +908,3 @@ index cdadd07c..87402f68 100644
  .method public release()V
      .locals 3
  
--- 
-2.56.0
-

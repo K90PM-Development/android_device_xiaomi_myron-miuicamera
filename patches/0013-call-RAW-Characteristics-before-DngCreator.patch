@@ -1,17 +1,16 @@
-From 6e1dfd8b836b82e6a26d507abadaac16e62ff94e Mon Sep 17 00:00:00 2001
-From: lolipuru <banstellazz@gmail.com>
-Date: Fri, 11 Dec 2026 02:30:15 +0700
-Subject: [PATCH 15/16] call RAW Characteristics before DngCreator
+From b546de19affc87531bb4ab2ce54a34122266a471 Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:07 +0600
+Subject: [PATCH 13/15] call RAW Characteristics before DngCreator
 
-fixes 50MP RAW capture, while 12.5 require separate patch
 ---
  smali/n7/y.smali                              |   4 +
  .../android/camera/compat/RawDngCompat.smali  | 155 ++++++++++++++++++
  2 files changed, 159 insertions(+)
- create mode 100644 smali_classes11/com/android/camera/compat/RawDngCompat.smali
+ create mode 100644 smali_classes3/com/android/camera/compat/RawDngCompat.smali
 
 diff --git a/smali/n7/y.smali b/smali/n7/y.smali
-index 6d655f0a..9abde50b 100644
+index 888f256..7203c8c 100644
 --- a/smali/n7/y.smali
 +++ b/smali/n7/y.smali
 @@ -319,6 +319,10 @@
@@ -25,11 +24,11 @@ index 6d655f0a..9abde50b 100644
      new-instance v8, Landroid/hardware/camera2/DngCreator;
  
      move-object/from16 v12, v35
-diff --git a/smali_classes11/com/android/camera/compat/RawDngCompat.smali b/smali_classes11/com/android/camera/compat/RawDngCompat.smali
+diff --git a/smali_classes3/com/android/camera/compat/RawDngCompat.smali b/smali_classes3/com/android/camera/compat/RawDngCompat.smali
 new file mode 100644
-index 00000000..afcacc7a
+index 0000000..afcacc7
 --- /dev/null
-+++ b/smali_classes11/com/android/camera/compat/RawDngCompat.smali
++++ b/smali_classes3/com/android/camera/compat/RawDngCompat.smali
 @@ -0,0 +1,155 @@
 +.class public final Lcom/android/camera/compat/RawDngCompat;
 +.super Ljava/lang/Object;
@@ -186,6 +185,3 @@ index 00000000..afcacc7a
 +    :goto_0
 +    return-object p0
 +.end method
--- 
-2.56.0
-

@@ -1,0 +1,57 @@
+From a194822a2a8ace0875eba47030ea7833569f57b3 Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:06 +0600
+Subject: [PATCH 04/15] Match square quickview buffers to HAL dimensions
+
+---
+ smali_classes4/n9/p1.smali | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/smali_classes4/n9/p1.smali b/smali_classes4/n9/p1.smali
+index 3152c82..e10f641 100644
+--- a/smali_classes4/n9/p1.smali
++++ b/smali_classes4/n9/p1.smali
+@@ -1555,7 +1555,7 @@
+ .end method
+ 
+ .method public final w(Ln9/i0;Ln9/B0$a;Landroid/os/Handler;)V
+-    .locals 3
++    .locals 5
+ 
+     invoke-virtual {p0}, Ln9/p1;->e()V
+ 
+@@ -1571,6 +1571,34 @@
+ 
+     iget v2, p1, Ln9/i0;->X:I
+ 
++    const/16 v3, 0x23
++
++    if-ne v2, v3, :early_size_ready
++
++    const/16 v3, 0x438
++
++    if-ne v1, v3, :early_size_ready
++
++    if-ne v0, v3, :early_size_ready
++
++    iget-object v3, p2, Ln9/B0$a;->a:Ln9/B0;
++
++    iget-object v3, v3, Ln9/B0;->F:Ln9/f;
++
++    invoke-virtual {v3}, Ln9/f;->x()I
++
++    move-result v3
++
++    const/4 v4, 0x1
++
++    if-ne v3, v4, :early_size_ready
++
++    # Rear HAL uses 1280x960; existing square crop handles 1:1.
++    const/16 v1, 0x500
++
++    const/16 v0, 0x3c0
++
++    :early_size_ready
+     iget p1, p1, Ln9/i0;->a0:I
+ 
+     invoke-static {v1, v0, v2, p1}, Landroid/media/ImageReader;->newInstance(IIII)Landroid/media/ImageReader;

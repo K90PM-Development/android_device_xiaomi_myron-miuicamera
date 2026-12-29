@@ -1,19 +1,8 @@
-From 5627def5bf21c36562ea1fc150d4f62da1a1786c Mon Sep 17 00:00:00 2001
-From: lolipuru <banstellazz@gmail.com>
-Date: Sat, 12 Dec 2026 04:52:00 +0700
-Subject: [PATCH 18/18] Implement UltraRAW DNG writer in RawDngCompat
+From 2cb2c2ead8c062d86703509d7fe9c6e8ab756f4f Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:08 +0600
+Subject: [PATCH 15/15] Implement UltraRAW DNG writer in RawDngCompat
 
-Hook Lossless-JPEG RAW DNG serialization in n7/y.smali through
-RawDngCompat.writeLossLessJpeg so UltraRAW 16-bit tiled payloads (fmt=32)
-are packaged with Xiaomi's DNG tags: dynamic WhiteLevel (50717),
-BaselineExposure from com.xiaomi.dng.postRawGain (50730), AnalogBalance
-from com.xiaomi.dng.awbFrameParams (50727), LinearResponseLimit (50732),
-NoiseReductionApplied (50935), and ProfileToneCurve (50940).
-
-Move RawDngCompat into smali_classes3 to avoid classes11's 64K method-ID
-limit.
-
-Assisted-by: LLM
 ---
  smali/n7/y.smali                              |   16 +-
  .../android/camera/compat/RawDngCompat.smali  |  155 -
@@ -21,13 +10,13 @@ Assisted-by: LLM
  .../compat/RawDngCompat$ZeroInputStream.smali |  114 +
  .../android/camera/compat/RawDngCompat.smali  | 3023 +++++++++++++++++
  5 files changed, 3244 insertions(+), 166 deletions(-)
- delete mode 100644 smali_classes11/com/android/camera/compat/RawDngCompat.smali
+ delete mode 100644 smali_classes3/com/android/camera/compat/RawDngCompat.smali
  create mode 100644 smali_classes3/com/android/camera/compat/RawDngCompat$HeaderCaptureStream.smali
  create mode 100644 smali_classes3/com/android/camera/compat/RawDngCompat$ZeroInputStream.smali
  create mode 100644 smali_classes3/com/android/camera/compat/RawDngCompat.smali
 
 diff --git a/smali/n7/y.smali b/smali/n7/y.smali
-index 9abde50..3430e50 100644
+index 7203c8c..c68e088 100644
 --- a/smali/n7/y.smali
 +++ b/smali/n7/y.smali
 @@ -556,21 +556,15 @@
@@ -57,10 +46,10 @@ index 9abde50..3430e50 100644
      :try_end_b
      .catch Ljava/lang/Exception; {:try_start_b .. :try_end_b} :catch_3
      .catchall {:try_start_b .. :try_end_b} :catchall_1
-diff --git a/smali_classes11/com/android/camera/compat/RawDngCompat.smali b/smali_classes11/com/android/camera/compat/RawDngCompat.smali
+diff --git a/smali_classes3/com/android/camera/compat/RawDngCompat.smali b/smali_classes3/com/android/camera/compat/RawDngCompat.smali
 deleted file mode 100644
 index afcacc7..0000000
---- a/smali_classes11/com/android/camera/compat/RawDngCompat.smali
+--- a/smali_classes3/com/android/camera/compat/RawDngCompat.smali
 +++ /dev/null
 @@ -1,155 +0,0 @@
 -.class public final Lcom/android/camera/compat/RawDngCompat;
@@ -3475,6 +3464,3 @@ index 0000000..7a5fed2
 +
 +    throw v0
 +.end method
--- 
-2.56.0
-

@@ -1,0 +1,48 @@
+From c28c3186d1344653b16f01c5217bd7b89afc28c5 Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:06 +0600
+Subject: [PATCH 08/15] Allow the Pro photo slider to switch physical lenses
+
+---
+ smali/I4/u.smali | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/smali/I4/u.smali b/smali/I4/u.smali
+index 89379b6..bd01b39 100644
+--- a/smali/I4/u.smali
++++ b/smali/I4/u.smali
+@@ -5334,6 +5334,19 @@
+     const/16 v0, 0xd1
+ 
+     :cond_3
++    iget v4, v3, Lcom/android/camera/fragment/j;->mCurrentMode:I
++
++    invoke-static {v3, v1, v4}, Lcom/android/camera/compat/ProPhotoZoom;->keepSlider(LI4/u;II)Z
++
++    move-result v4
++
++    if-eqz v4, :check_optical_slider
++
++    move v4, v8
++
++    goto :goto_1
++
++    :check_optical_slider
+     invoke-virtual {v3}, LI4/u;->of()Z
+ 
+     move-result v4
+@@ -6080,6 +6093,14 @@
+ 
+     if-nez v5, :cond_21
+ 
++    iget v5, v3, Lcom/android/camera/fragment/j;->mCurrentMode:I
++
++    invoke-static {v5}, Lcom/android/camera/compat/ProPhotoZoom;->useCombinedRange(I)Z
++
++    move-result v5
++
++    if-nez v5, :cond_21
++
+     invoke-interface {v4}, Lm6/k;->getActualCameraId()I
+ 
+     move-result v0

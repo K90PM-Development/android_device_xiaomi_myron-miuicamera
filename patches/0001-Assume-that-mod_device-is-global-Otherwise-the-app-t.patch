@@ -1,20 +1,18 @@
-From 787d950276d2e4210e89adbbde2b05d541320859 Mon Sep 17 00:00:00 2001
-From: AdarshGrewal <adarshgrewal@gmail.com>
-Date: Wed, 3 Jun 2026 13:44:28 +0530
-Subject: [PATCH 01/16] Assume that mod_device is global Otherwise, the app
+From 3321b8c5251aa3b76d93b858651ba78dd65b62d7 Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:05 +0600
+Subject: [PATCH 01/15] Assume that mod_device is global Otherwise, the app
  tries to start a custom permissions dialog which has dependencies on HyperOS
  Security Center app
 
-Change-Id: I8962a6e409f5aa30f84fccd482fefe78767069c2
-Signed-off-by: danielml <daniel@danielml.dev>
 ---
- smali_classes4/Te/d.smali | 2 +-
+ smali_classes4/Te/c.smali | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/smali_classes4/Te/d.smali b/smali_classes4/Te/d.smali
-index 61821e0b..1248026f 100644
---- a/smali_classes4/Te/d.smali
-+++ b/smali_classes4/Te/d.smali
+diff --git a/smali_classes4/Te/c.smali b/smali_classes4/Te/c.smali
+index 0b60fdf..9579943 100644
+--- a/smali_classes4/Te/c.smali
++++ b/smali_classes4/Te/c.smali
 @@ -233,7 +233,7 @@
  
      invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -22,8 +20,5 @@ index 61821e0b..1248026f 100644
 -    move-result v0
 +    const/4 v0, 0x1
  
-     sput-boolean v0, LTe/d;->m:Z
+     sput-boolean v0, LTe/c;->m:Z
  
--- 
-2.56.0
-

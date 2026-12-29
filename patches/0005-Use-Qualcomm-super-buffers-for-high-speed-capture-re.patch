@@ -1,0 +1,32 @@
+From 49b0d23e9dc53eb96e7a50490241e18ba0dd3202 Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:06 +0600
+Subject: [PATCH 05/15] Use Qualcomm super buffers for high-speed capture
+ requests
+
+---
+ smali_classes4/n9/B0.smali | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/smali_classes4/n9/B0.smali b/smali_classes4/n9/B0.smali
+index d173f92..ef3263b 100644
+--- a/smali_classes4/n9/B0.smali
++++ b/smali_classes4/n9/B0.smali
+@@ -12862,7 +12862,7 @@
+ 
+     sget-boolean v0, LTe/c;->j:Z
+ 
+-    if-eqz v0, :cond_1
++    if-nez v0, :cond_1
+ 
+     iget-object v0, p0, Ln9/B0;->x:Landroid/hardware/camera2/CameraCaptureSession;
+ 
+@@ -25140,7 +25140,7 @@
+ 
+     sget-boolean v6, LTe/c;->j:Z
+ 
+-    if-eqz v6, :cond_5
++    if-nez v6, :cond_5
+ 
+     iget-object v6, p0, Ln9/B0;->G:Ln9/h0;
+ 

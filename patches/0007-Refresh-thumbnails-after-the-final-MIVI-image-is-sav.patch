@@ -1,0 +1,34 @@
+From 1e3aa90290072894b504824c289136db18072934 Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:06 +0600
+Subject: [PATCH 07/15] Refresh thumbnails after the final MIVI image is saved
+
+---
+ smali/v7/e.smali | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/smali/v7/e.smali b/smali/v7/e.smali
+index 5c3fd6e..ac82711 100644
+--- a/smali/v7/e.smali
++++ b/smali/v7/e.smali
+@@ -664,7 +664,7 @@
+     :try_end_1
+     .catchall {:try_start_1 .. :try_end_1} :catchall_0
+ 
+-    if-nez v3, :cond_10
++    if-nez v3, :refresh_final_thumbnail
+ 
+     move-object v6, v2
+ 
+@@ -689,6 +689,11 @@
+ 
+     goto/16 :goto_27
+ 
++    :refresh_final_thumbnail
++    move-object/from16 v2, v26
++
++    invoke-static {v2, v1, v13, v5}, Lcom/android/camera/compat/FinalThumbnailUpdater;->refresh(Ln7/A;Ldi/s;Landroid/net/Uri;Lgi/e;)V
++
+     :cond_10
+     move-object v6, v2
+ 

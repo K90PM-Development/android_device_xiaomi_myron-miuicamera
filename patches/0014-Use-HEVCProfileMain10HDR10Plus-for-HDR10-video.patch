@@ -1,0 +1,33 @@
+From 8b2fdfdc58de0bc012ddd6d458000d1145546387 Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:07 +0600
+Subject: [PATCH 14/15] Use HEVCProfileMain10HDR10Plus for HDR10+ video
+
+---
+ smali/com/android/camera/module/video/F.smali | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/smali/com/android/camera/module/video/F.smali b/smali/com/android/camera/module/video/F.smali
+index 3e1a68d..3d6114c 100644
+--- a/smali/com/android/camera/module/video/F.smali
++++ b/smali/com/android/camera/module/video/F.smali
+@@ -3314,7 +3314,7 @@
+ 
+     if-eqz v4, :cond_10
+ 
+-    const/4 v4, 0x2
++    const/16 v4, 0x2000
+ 
+     invoke-virtual {v3, v4, v7}, Lsq/o$a;->a(II)V
+ 
+@@ -4890,7 +4890,9 @@
+ 
+     if-eqz v3, :cond_6
+ 
+-    invoke-virtual {v2, v13, v14}, Lsq/o$a;->a(II)V
++    const/16 v3, 0x2000
++
++    invoke-virtual {v2, v3, v14}, Lsq/o$a;->a(II)V
+ 
+     const-string/jumbo v2, "setupRecorder: hdr10pro HEVCProfileMain10 & 262144"
+ 

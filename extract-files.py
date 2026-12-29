@@ -31,13 +31,13 @@ namespace_imports = [
 # the patched SHA-1, so extracting from another global or Chinese build keeps
 # the tested binaries instead of replacing them. The patched APKs get their
 # entries sorted, so their patched SHA-1 is the same on every machine:
-#   system/lib64/libcamera_algoup_jni.xiaomi.so      pudding OS4.0.2.0.XPCCNXM
-#   system/lib64/libcamera_mianode_jni.xiaomi.so     pudding OS4.0.2.0.XPCCNXM
-#   system/lib64/libmicampostproc_client.so          pudding OS4.0.2.0.XPCCNXM
-#   system/priv-app/MiuiCamera/MiuiCamera.apk        pudding OS4.0.2.0.XPCCNXM
+#   system/lib64/libcamera_algoup_jni.xiaomi.so      pudding OS4.0.6.0.XPCCNXM
+#   system/lib64/libcamera_mianode_jni.xiaomi.so     pudding OS4.0.6.0.XPCCNXM
+#   system/lib64/libmicampostproc_client.so          pudding OS4.0.6.0.XPCCNXM
+#   system/priv-app/MiuiCamera/MiuiCamera.apk        pudding OS4.0.6.0.XPCCNXM
 #     (patches/)
 #   system/app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk
-#     warhol global OS4.0.7.0.XPSMIXM (patches-mediaeditor/)
+#     warhol global OS4.0.6.0.XPSMIXM (patches-mediaeditor/)
 # When a patch changes, update both hashes in proprietary-files.txt.
 
 
@@ -117,7 +117,7 @@ blob_fixups: blob_fixups_user_type = {
     'system/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
         .apktool_patch('patches')
         .call(sort_zip_entries, need_tmp_dir=False),
-    # Pinned: Xiaomi 17T Pro global (warhol) OS4.0.7.0.XPSMIXM. Report popsicle
+    # Pinned: Xiaomi 17T Pro global (warhol) OS4.0.6.0.XPSMIXM. Report popsicle
     # as Build.DEVICE and the global mod_device inside the editor, so that it
     # offers its Leica watermarks and filters.
     'system/app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk': blob_fixup()

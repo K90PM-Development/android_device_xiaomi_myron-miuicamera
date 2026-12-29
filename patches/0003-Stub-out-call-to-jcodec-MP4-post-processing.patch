@@ -1,30 +1,30 @@
-From c92a4b4ad60b2e7eb4a856615b1200066e35003a Mon Sep 17 00:00:00 2001
-From: AdarshGrewal <adarshgrewal@gmail.com>
-Date: Sun, 7 Jun 2026 15:59:45 +0530
-Subject: [PATCH 03/16] Stub out call to jcodec MP4 post-processing
+From f277da7d2cc53bad7dafccd99b5739b3e4726e17 Mon Sep 17 00:00:00 2001
+From: patch <patch@local>
+Date: Tue, 29 Dec 2026 22:13:05 +0600
+Subject: [PATCH 03/15] Stub out call to jcodec MP4 post-processing
 
-* this seems to be only for MP4 cover tag
 ---
- smali_classes3/pA/d.smali | 270 +-------------------------------------
- 1 file changed, 1 insertion(+), 269 deletions(-)
+ smali_classes3/oA/d.smali | 269 +-------------------------------------
+ 1 file changed, 1 insertion(+), 268 deletions(-)
 
-diff --git a/smali_classes3/pA/d.smali b/smali_classes3/pA/d.smali
-index 69f4b2d1..8d08845c 100644
---- a/smali_classes3/pA/d.smali
-+++ b/smali_classes3/pA/d.smali
-@@ -5,274 +5,6 @@
+diff --git a/smali_classes3/oA/d.smali b/smali_classes3/oA/d.smali
+index 6413edc..88cc23b 100644
+--- a/smali_classes3/oA/d.smali
++++ b/smali_classes3/oA/d.smali
+@@ -5,274 +5,7 @@
  
  # direct methods
- .method public static a(Ljava/io/File;LpA/b;)V
+ .method public static a(Ljava/io/File;LoA/b;)V
 -    .locals 9
 -    .annotation system Ldalvik/annotation/Throws;
 -        value = {
 -            Ljava/io/IOException;
 -        }
 -    .end annotation
--
++    .locals 0
+ 
 -    :try_start_0
--    new-instance v0, LkA/a;
+-    new-instance v0, LjA/a;
 -
 -    new-instance v1, Ljava/io/RandomAccessFile;
 -
@@ -36,12 +36,12 @@ index 69f4b2d1..8d08845c 100644
 -
 -    move-result-object v1
 -
--    invoke-direct {v0, v1}, LkA/a;-><init>(Ljava/nio/channels/FileChannel;)V
+-    invoke-direct {v0, v1}, LjA/a;-><init>(Ljava/nio/channels/FileChannel;)V
 -    :try_end_0
 -    .catchall {:try_start_0 .. :try_end_0} :catchall_3
 -
 -    :try_start_1
--    invoke-static {v0, p1}, LpA/a;->a(LkA/a;LpA/b;)Ljava/util/LinkedList;
+-    invoke-static {v0, p1}, LoA/a;->a(LjA/a;LoA/b;)Ljava/util/LinkedList;
 -
 -    move-result-object v1
 -    :try_end_1
@@ -49,7 +49,7 @@ index 69f4b2d1..8d08845c 100644
 -
 -    if-nez v1, :cond_0
 -
--    invoke-static {v0}, LkA/b;->a(Ljava/nio/channels/ByteChannel;)V
+-    invoke-static {v0}, LjA/b;->a(Ljava/nio/channels/ByteChannel;)V
 -
 -    const/4 v0, 0x0
 -
@@ -72,21 +72,21 @@ index 69f4b2d1..8d08845c 100644
 -
 -    move-result-object v2
 -
--    check-cast v2, LjA/e;
+-    check-cast v2, LiA/e;
 -
--    iget-object v3, v2, LjA/e;->a:Ljava/lang/Object;
+-    iget-object v3, v2, LiA/e;->a:Ljava/lang/Object;
 -
--    check-cast v3, LmA/g$a;
+-    check-cast v3, LlA/g$a;
 -
--    iget-object v2, v2, LjA/e;->b:Ljava/lang/Object;
+-    iget-object v2, v2, LiA/e;->b:Ljava/lang/Object;
 -
 -    check-cast v2, Ljava/nio/ByteBuffer;
 -
--    iget-wide v3, v3, LmA/g$a;->a:J
+-    iget-wide v3, v3, LlA/g$a;->a:J
 -
--    invoke-virtual {v0, v3, v4}, LkA/a;->a(J)V
+-    invoke-virtual {v0, v3, v4}, LjA/a;->a(J)V
 -
--    invoke-virtual {v0, v2}, LkA/a;->write(Ljava/nio/ByteBuffer;)I
+-    invoke-virtual {v0, v2}, LjA/a;->write(Ljava/nio/ByteBuffer;)I
 -    :try_end_2
 -    .catchall {:try_start_2 .. :try_end_2} :catchall_0
 -
@@ -98,7 +98,7 @@ index 69f4b2d1..8d08845c 100644
 -    goto/16 :goto_4
 -
 -    :cond_1
--    invoke-static {v0}, LkA/b;->a(Ljava/nio/channels/ByteChannel;)V
+-    invoke-static {v0}, LjA/b;->a(Ljava/nio/channels/ByteChannel;)V
 -
 -    const/4 v0, 0x1
 -
@@ -108,7 +108,7 @@ index 69f4b2d1..8d08845c 100644
 -    const/4 v0, 0x0
 -
 -    :try_start_3
--    new-instance v1, LkA/a;
+-    new-instance v1, LjA/a;
 -
 -    new-instance v2, Ljava/io/RandomAccessFile;
 -
@@ -120,12 +120,12 @@ index 69f4b2d1..8d08845c 100644
 -
 -    move-result-object p0
 -
--    invoke-direct {v1, p0}, LkA/a;-><init>(Ljava/nio/channels/FileChannel;)V
+-    invoke-direct {v1, p0}, LjA/a;-><init>(Ljava/nio/channels/FileChannel;)V
 -    :try_end_3
 -    .catchall {:try_start_3 .. :try_end_3} :catchall_2
 -
 -    :try_start_4
--    invoke-static {v1}, LmA/g;->b(LkA/a;)Ljava/util/ArrayList;
+-    invoke-static {v1}, LlA/g;->b(LjA/a;)Ljava/util/ArrayList;
 -
 -    move-result-object v2
 -
@@ -144,9 +144,9 @@ index 69f4b2d1..8d08845c 100644
 -
 -    move-result-object v3
 -
--    check-cast v3, LmA/g$a;
+-    check-cast v3, LlA/g$a;
 -
--    iget-object v4, v3, LmA/g$a;->b:Lorg/jcodec/containers/mp4/boxes/b;
+-    iget-object v4, v3, LlA/g$a;->b:Lorg/jcodec/containers/mp4/boxes/b;
 -
 -    iget-object v4, v4, Lorg/jcodec/containers/mp4/boxes/b;->a:Ljava/lang/String;
 -
@@ -161,20 +161,20 @@ index 69f4b2d1..8d08845c 100644
 -    move-object v0, v3
 -
 -    :cond_3
--    iget-wide v2, v0, LmA/g$a;->a:J
+-    iget-wide v2, v0, LlA/g$a;->a:J
 -    :try_end_4
 -    .catchall {:try_start_4 .. :try_end_4} :catchall_1
 -
--    iget-object v4, v0, LmA/g$a;->b:Lorg/jcodec/containers/mp4/boxes/b;
+-    iget-object v4, v0, LlA/g$a;->b:Lorg/jcodec/containers/mp4/boxes/b;
 -
 -    :try_start_5
--    invoke-virtual {v1, v2, v3}, LkA/a;->a(J)V
+-    invoke-virtual {v1, v2, v3}, LjA/a;->a(J)V
 -
 -    iget-wide v2, v4, Lorg/jcodec/containers/mp4/boxes/b;->b:J
 -
 -    long-to-int v2, v2
 -
--    invoke-static {v1, v2}, LkA/b;->b(Ljava/nio/channels/ByteChannel;I)Ljava/nio/ByteBuffer;
+-    invoke-static {v1, v2}, LjA/b;->b(Ljava/nio/channels/ByteChannel;I)Ljava/nio/ByteBuffer;
 -
 -    move-result-object v2
 -
@@ -182,21 +182,21 @@ index 69f4b2d1..8d08845c 100644
 -
 -    move-result-object v3
 -
--    sget-object v5, LmA/b;->b:LmA/b;
+-    sget-object v5, LlA/b;->b:LlA/b;
 -
--    invoke-static {v2, v3, v5}, LmA/c;->a(Ljava/nio/ByteBuffer;Lorg/jcodec/containers/mp4/boxes/b;LmA/b;)Lorg/jcodec/containers/mp4/boxes/Box;
+-    invoke-static {v2, v3, v5}, LlA/c;->a(Ljava/nio/ByteBuffer;Lorg/jcodec/containers/mp4/boxes/b;LlA/b;)Lorg/jcodec/containers/mp4/boxes/Box;
 -
 -    move-result-object v2
 -
 -    check-cast v2, Lorg/jcodec/containers/mp4/boxes/MovieBox;
 -
--    invoke-interface {p1, v2}, LpA/b;->a(Lorg/jcodec/containers/mp4/boxes/MovieBox;)V
+-    invoke-interface {p1, v2}, LoA/b;->b(Lorg/jcodec/containers/mp4/boxes/MovieBox;)V
 -
 -    iget-wide v3, v4, Lorg/jcodec/containers/mp4/boxes/b;->b:J
 -    :try_end_5
 -    .catchall {:try_start_5 .. :try_end_5} :catchall_1
 -
--    iget-wide v5, v0, LmA/g$a;->a:J
+-    iget-wide v5, v0, LlA/g$a;->a:J
 -
 -    add-long/2addr v3, v5
 -
@@ -213,7 +213,7 @@ index 69f4b2d1..8d08845c 100644
 -
 -    add-long/2addr v5, v3
 -
--    invoke-virtual {v1, v5, v6}, LkA/a;->a(J)V
+-    invoke-virtual {v1, v5, v6}, LjA/a;->a(J)V
 -
 -    sget-object p1, Lorg/jcodec/containers/mp4/boxes/b;->d:[B
 -
@@ -221,13 +221,13 @@ index 69f4b2d1..8d08845c 100644
 -
 -    move-result-object p1
 -
--    invoke-virtual {v1, p1}, LkA/a;->write(Ljava/nio/ByteBuffer;)I
+-    invoke-virtual {v1, p1}, LjA/a;->write(Ljava/nio/ByteBuffer;)I
 -
 -    invoke-virtual {p0}, Ljava/nio/channels/FileChannel;->size()J
 -
 -    move-result-wide p0
 -
--    invoke-virtual {v1, p0, p1}, LkA/a;->a(J)V
+-    invoke-virtual {v1, p0, p1}, LjA/a;->a(J)V
 -
 -    goto :goto_2
 -
@@ -239,7 +239,7 @@ index 69f4b2d1..8d08845c 100644
 -    goto :goto_3
 -
 -    :cond_4
--    invoke-virtual {v1, v5, v6}, LkA/a;->a(J)V
+-    invoke-virtual {v1, v5, v6}, LjA/a;->a(J)V
 -
 -    :goto_2
 -    invoke-virtual {v2}, Lorg/jcodec/containers/mp4/boxes/NodeBox;->estimateSize()I
@@ -258,11 +258,11 @@ index 69f4b2d1..8d08845c 100644
 -
 -    invoke-virtual {p0}, Ljava/nio/ByteBuffer;->flip()Ljava/nio/Buffer;
 -
--    invoke-virtual {v1, p0}, LkA/a;->write(Ljava/nio/ByteBuffer;)I
+-    invoke-virtual {v1, p0}, LjA/a;->write(Ljava/nio/ByteBuffer;)I
 -    :try_end_6
 -    .catchall {:try_start_6 .. :try_end_6} :catchall_1
 -
--    invoke-static {v1}, LkA/b;->a(Ljava/nio/channels/ByteChannel;)V
+-    invoke-static {v1}, LjA/b;->a(Ljava/nio/channels/ByteChannel;)V
 -
 -    return-void
 -
@@ -270,12 +270,11 @@ index 69f4b2d1..8d08845c 100644
 -    move-exception p0
 -
 -    :goto_3
--    invoke-static {v0}, LkA/b;->a(Ljava/nio/channels/ByteChannel;)V
+-    invoke-static {v0}, LjA/b;->a(Ljava/nio/channels/ByteChannel;)V
 -
 -    throw p0
 -
 -    :cond_5
-+    .locals 0
      return-void
 -
 -    :catchall_3
@@ -284,10 +283,7 @@ index 69f4b2d1..8d08845c 100644
 -    const/4 v0, 0x0
 -
 -    :goto_4
--    invoke-static {v0}, LkA/b;->a(Ljava/nio/channels/ByteChannel;)V
+-    invoke-static {v0}, LjA/b;->a(Ljava/nio/channels/ByteChannel;)V
 -
 -    throw p0
  .end method
--- 
-2.56.0
-
