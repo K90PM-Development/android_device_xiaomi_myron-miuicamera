@@ -1,0 +1,162 @@
+From 0c983798a61f9fd83506125f0f2f88c2324ea07e Mon Sep 17 00:00:00 2001
+From: davidferguss <175366074+davidferguss@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 10:43:23 -0500
+Subject: [PATCH 2/2] Report the global mod_device on myron
+
+Our ROM does not set ro.product.mod_device, so the editor would take
+myron for a Chinese build and expect HyperOS services, much like
+MiuiCamera did. Have the editor's property readers return the stock
+global value, myron_global, for that property on myron.
+---
+ smali/fg/a$c.smali                            | 11 ++++++++
+ smali_classes2/tp0/a.smali                    |  9 ++++++
+ smali_classes2/wp0/a.smali                    |  9 ++++++
+ .../miui/mediaeditor/compat/MyronLeica.smali  | 28 +++++++++++++++++++
+ .../miuix/core/util/SystemProperties.smali    |  9 ++++++
+ smali_classes3/r21/a.smali                    |  9 ++++++
+ 6 files changed, 75 insertions(+)
+
+diff --git a/smali/fg/a$c.smali b/smali/fg/a$c.smali
+index 92b01aaa..225c6a60 100644
+--- a/smali/fg/a$c.smali
++++ b/smali/fg/a$c.smali
+@@ -97,6 +97,17 @@
+     const-string p0, ""
+ 
+     :goto_0
++    const-string v0, "ro.product.mod_device"
++
++    invoke-static {v0}, Lcom/miui/mediaeditor/compat/MyronLeica;->modDevice(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_myron_0
++
++    move-object p0, v0
++
++    :cond_myron_0
+     const-string v0, "_global"
+ 
+     const/4 v1, 0x0
+diff --git a/smali_classes2/tp0/a.smali b/smali_classes2/tp0/a.smali
+index 37d75767..38e6bd4a 100644
+--- a/smali_classes2/tp0/a.smali
++++ b/smali_classes2/tp0/a.smali
+@@ -105,6 +105,15 @@
+ .method public static b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     .locals 4
+ 
++    invoke-static {p0}, Lcom/miui/mediaeditor/compat/MyronLeica;->modDevice(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_myron_0
++
++    return-object v0
++
++    :cond_myron_0
+     const-class v0, Ljava/lang/String;
+ 
+     :try_start_0
+diff --git a/smali_classes2/wp0/a.smali b/smali_classes2/wp0/a.smali
+index 7affb8cc..bbe0c11b 100644
+--- a/smali_classes2/wp0/a.smali
++++ b/smali_classes2/wp0/a.smali
+@@ -40,6 +40,15 @@
+ .method public static a(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     .locals 4
+ 
++    invoke-static {p0}, Lcom/miui/mediaeditor/compat/MyronLeica;->modDevice(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_myron_0
++
++    return-object v0
++
++    :cond_myron_0
+     :try_start_0
+     sget-object v0, Lwp0/a;->a:Ljava/lang/Class;
+ 
+diff --git a/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali b/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali
+index 3bc56d22..fcba9b4c 100644
+--- a/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali
++++ b/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali
+@@ -76,6 +76,34 @@
+     return-void
+ .end method
+ 
++# Our ROM does not set ro.product.mod_device, so the editor would take
++# myron for a Chinese build and expect HyperOS services. Report the stock
++# global value instead. Returns null for any other property.
++.method public static modDevice(Ljava/lang/String;)Ljava/lang/String;
++    .locals 1
++
++    sget-boolean v0, Lcom/miui/mediaeditor/compat/MyronLeica;->sIsMyron:Z
++
++    if-eqz v0, :cond_0
++
++    const-string v0, "ro.product.mod_device"
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
++    const-string v0, "myron_global"
++
++    return-object v0
++
++    :cond_0
++    const/4 v0, 0x0
++
++    return-object v0
++.end method
++
+ .method public static init()V
+     .locals 0
+ 
+diff --git a/smali_classes3/miuix/core/util/SystemProperties.smali b/smali_classes3/miuix/core/util/SystemProperties.smali
+index ad0f53a8..a2007d17 100644
+--- a/smali_classes3/miuix/core/util/SystemProperties.smali
++++ b/smali_classes3/miuix/core/util/SystemProperties.smali
+@@ -256,6 +256,15 @@
+ .method public static get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     .locals 3
+ 
++    invoke-static {p0}, Lcom/miui/mediaeditor/compat/MyronLeica;->modDevice(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_myron_0
++
++    return-object v0
++
++    :cond_myron_0
+     .line 1
+     sget-boolean v0, Lmiuix/core/util/SystemProperties;->isSupportGet:Z
+ 
+diff --git a/smali_classes3/r21/a.smali b/smali_classes3/r21/a.smali
+index 5fe295ff..8df5de83 100644
+--- a/smali_classes3/r21/a.smali
++++ b/smali_classes3/r21/a.smali
+@@ -7,6 +7,15 @@
+ .method public static final a(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     .locals 5
+ 
++    invoke-static {p0}, Lcom/miui/mediaeditor/compat/MyronLeica;->modDevice(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_myron_0
++
++    return-object v0
++
++    :cond_myron_0
+     const-string v0, "SystemPropertiesCompat"
+ 
+     const-class v1, Ljava/lang/String;
+-- 
+2.56.1
+

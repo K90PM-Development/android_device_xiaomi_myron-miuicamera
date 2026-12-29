@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lolipuru <banstellazz@gmail.com>
+Date: Fri, 11 Dec 2026 23:16:00 +0700
+Subject: [PATCH 17/17] Use HEVCProfileMain10HDR10Plus for HDR10+ video
+
+myron's DeviceFeature.l0() returns HEVCProfileMain10 (0x2), causing
+HDR10+ recordings to omit per-frame SMPTE ST 2094-40 dynamic SEI
+metadata even though CamX produces valid HDR10+ metadata.
+
+Force HEVCProfileMain10HDR10Plus (0x2000) when HDR10+ recording is
+active while keeping HLG on the default profile.
+
+Assisted-by: LLM
+---
+ smali/com/android/camera/module/video/C.smali | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/smali/com/android/camera/module/video/C.smali b/smali/com/android/camera/module/video/C.smali
+--- a/smali/com/android/camera/module/video/C.smali
++++ b/smali/com/android/camera/module/video/C.smali
+@@ -3220,8 +3220,13 @@
+     move-result v9
+ 
+     if-eqz v9, :cond_d
++
++    goto :goto_hdr10p_1
+ 
+     :cond_c
++    const/16 v4, 0x2000
++
++    :goto_hdr10p_1
+     invoke-virtual {v3, v4, v7}, Ltq/p$a;->a(II)V
+ 
+     sget-object v3, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
+@@ -4829,7 +4834,12 @@
+ 
+     if-eqz v12, :cond_3
+ 
++    goto :goto_hdr10p_2
++
+     :cond_2
++    const/16 v3, 0x2000
++
++    :goto_hdr10p_2
+     invoke-virtual {v2, v3, v14}, Ltq/p$a;->a(II)V
+ 
+     sget-object v2, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;

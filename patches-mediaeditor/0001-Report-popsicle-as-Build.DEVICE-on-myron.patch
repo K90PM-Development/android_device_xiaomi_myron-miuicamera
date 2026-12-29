@@ -1,0 +1,122 @@
+From 3b9436b145a70ebcba74a866583513b1ac203f14 Mon Sep 17 00:00:00 2001
+From: davidferguss <175366074+davidferguss@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 10:42:47 -0500
+Subject: [PATCH 1/2] Report popsicle as Build.DEVICE on myron
+
+The editor only offers its Leica watermarks and filters on the devices
+in its own lists, and myron is not one of them. When the app starts on
+myron, set Build.DEVICE to popsicle (Xiaomi 17 Pro Max, same SM8850)
+inside this app only. MODEL, BRAND and the market name are unchanged,
+and the watermark text still comes from the photo's camera metadata.
+---
+ .../com/miui/mediaeditor/PhotoShopApp.smali   |  2 +
+ .../miui/mediaeditor/compat/MyronLeica.smali  | 84 +++++++++++++++++++
+ 2 files changed, 86 insertions(+)
+ create mode 100644 smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali
+
+diff --git a/smali_classes2/com/miui/mediaeditor/PhotoShopApp.smali b/smali_classes2/com/miui/mediaeditor/PhotoShopApp.smali
+index ea79e632..8161e805 100644
+--- a/smali_classes2/com/miui/mediaeditor/PhotoShopApp.smali
++++ b/smali_classes2/com/miui/mediaeditor/PhotoShopApp.smali
+@@ -10,6 +10,8 @@
+ .method static constructor <clinit>()V
+     .locals 1
+ 
++    invoke-static {}, Lcom/miui/mediaeditor/compat/MyronLeica;->init()V
++
+     sget-object v0, Lm00/c;->e:Lcom/miui/mediaeditor/performance/startup/StartupInfo;
+ 
+     invoke-virtual {v0}, Lcom/miui/mediaeditor/performance/startup/StartupInfo;->appStart()V
+diff --git a/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali b/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali
+new file mode 100644
+index 00000000..3bc56d22
+--- /dev/null
++++ b/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali
+@@ -0,0 +1,84 @@
++.class public final Lcom/miui/mediaeditor/compat/MyronLeica;
++.super Ljava/lang/Object;
++.source "MyronLeica.java"
++
++
++# The editor only offers its Leica watermarks and filters on the devices in its
++# own lists, and myron (POCO F8 Ultra) is not one of them. Inside this app only,
++# report the Xiaomi 17 Pro Max (popsicle), which has the same SM8850, as
++# Build.DEVICE. MODEL, BRAND and the market name are left alone, and the
++# watermark text comes from what the camera stored in the photo, so it still
++# says POCO F8 Ultra.
++
++
++# static fields
++.field private static sIsMyron:Z
++
++
++# direct methods
++.method static constructor <clinit>()V
++    .locals 3
++
++    sget-object v0, Landroid/os/Build;->DEVICE:Ljava/lang/String;
++
++    const-string v1, "myron"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    sput-boolean v0, Lcom/miui/mediaeditor/compat/MyronLeica;->sIsMyron:Z
++
++    if-eqz v0, :cond_0
++
++    :try_start_0
++    const-class v0, Landroid/os/Build;
++
++    const-string v1, "DEVICE"
++
++    invoke-virtual {v0, v1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++
++    const/4 v1, 0x0
++
++    const-string v2, "popsicle"
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    goto :goto_0
++
++    :catchall_0
++    move-exception v0
++
++    const-string v1, "MyronLeica"
++
++    const-string v2, "Could not report popsicle as Build.DEVICE"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    :cond_0
++    :goto_0
++    return-void
++.end method
++
++.method private constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static init()V
++    .locals 0
++
++    # Loading the class runs <clinit>, which does the work.
++    return-void
++.end method
+-- 
+2.56.1
+

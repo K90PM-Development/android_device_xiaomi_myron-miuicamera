@@ -13,5 +13,6 @@
       <permission name="android.permission.SYSTEM_CAMERA" />
       <permission name="android.permission.TURN_SCREEN_ON" />
       <permission name="android.permission.SUBSCRIBE_TO_KEYGUARD_LOCKED_STATE" />
+      <permission name="android.permission.READ_PHONE_STATE" />
    </privapp-permissions>
 </permissions>

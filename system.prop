@@ -7,3 +7,4 @@ ro.miui.ui.version.name=V816
 ro.miui.ui.version.code=816
 persist.sys.miui.camera.cameramind.supported=true
 persist.sys.miui.camera.quickcamera.supported=true
+persist.sys.miui.cameraopt.debug=true

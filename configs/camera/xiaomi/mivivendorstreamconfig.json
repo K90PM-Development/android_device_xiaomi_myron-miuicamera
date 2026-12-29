@@ -1,0 +1,1445 @@
+{
+    "ModeList": {
+        "Mode": [
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36866,
+                "MialgoOpMode": 32769,
+                "RoleIds": [
+                    60
+                ],
+                "Signature": "Sat",
+                "BufferLimitCnt": 14,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 38,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 328181,
+                "StreamConfig": [
+                    {
+                        "roleId": 60,
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "roleId": 21,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "roleId": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 324,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "roleId": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "roleId": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 324,
+                        "usage": 3,
+                        "stream_use_case": 524554,
+                        "dataSpace": 146931712,
+                        "isDol2": true
+                    },
+                    {
+                        "roleId": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524554,
+                        "dataSpace": 146931712,
+                        "isDol2": true
+                    },
+                    {
+                        "roleId": 23,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "roleId": 23,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524554,
+                        "dataSpace": 146931712,
+                        "isDol2": true
+                    },
+                    {
+                        "roleId": 23,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524548,
+                        "dataSpace": 146931712,
+                        "isRemosaic": true
+                    },
+                    {
+                        "roleId": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524548,
+                        "dataSpace": 146931712,
+                        "isRemosaic": true
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36866,
+                "MialgoOpMode": 32769,
+                "RoleIds": [
+                    65
+                ],
+                "Signature": "Leica",
+                "BufferLimitCnt": 10,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 38,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 501,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "roleId": 21,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "roleId": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 324,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "roleId": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "roleId": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 324,
+                        "usage": 3,
+                        "stream_use_case": 524554,
+                        "dataSpace": 146931712,
+                        "isDol2": true
+                    },
+                    {
+                        "roleId": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524554,
+                        "dataSpace": 146931712,
+                        "isDol2": true
+                    },
+                    {
+                        "roleId": 23,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "roleId": 23,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524554,
+                        "dataSpace": 146931712,
+                        "isDol2": true
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36864,
+                "MialgoOpMode": 32770,
+                "RoleIds": [
+                    60,
+                    61,
+                    63
+                ],
+                "Signature": "DualBokeh",
+                "BufferLimitCnt": 10,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 28,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 1393,
+                "StreamConfig": []
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36867,
+                "MialgoOpMode": 32770,
+                "RoleIds": [
+                    1
+                ],
+                "Signature": "SingleBokeh",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 32,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 401,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36865,
+                "MialgoOpMode": 32773,
+                "RoleIds": [
+                    1
+                ],
+                "Signature": "SingleFront",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 35,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 131473,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32778,
+                "MialgoOpMode": 32778,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "RearSuperNight",
+                "BufferLimitCnt": 12,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 24,
+                "FlushWaitTimeMs": [
+                    700,
+                    4000
+                ],
+                "FeatureMask": 131537,
+                "SupportFovCropCameras": [
+                    0
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": false,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 37632,
+                "MialgoOpMode": 37632,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "LongExposure",
+                "BufferLimitCnt": 12,
+                "VendorSnapshotBufferQueueSize": 30,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 259,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 0,
+                "MialgoOpMode": 0,
+                "RoleIds": [
+                    1
+                ],
+                "Signature": "Thirdparty",
+                "BufferLimitCnt": 12,
+                "VendorSnapshotBufferQueueSize": 30,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "stream_use_case": 2,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 0,
+                "MialgoOpMode": 0,
+                "RoleIds": [
+                    64,
+                    0,
+                    23,
+                    21
+                ],
+                "Signature": "Thirdparty",
+                "BufferLimitCnt": 12,
+                "VendorSnapshotBufferQueueSize": 30,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "stream_use_case": 2,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32778,
+                "MialgoOpMode": 32778,
+                "RoleIds": [
+                    21,
+                    23
+                ],
+                "Signature": "RearSuperNight",
+                "BufferLimitCnt": 12,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 24,
+                "FlushWaitTimeMs": [
+                    700,
+                    4000
+                ],
+                "FeatureMask": 131537,
+                "SupportFovCropCameras": [
+                    23
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": false,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712,
+                        "isUltraHDR": true
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32778,
+                "MialgoOpMode": 32778,
+                "RoleIds": [
+                    1
+                ],
+                "Signature": "FrontSuperNight",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 32,
+                "FlushWaitTimeMs": [
+                    700,
+                    4000
+                ],
+                "FeatureMask": 131329,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712,
+                        "isUltraHDR": true
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36868,
+                "MialgoOpMode": 36868,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "SuperHD",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 36,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 1521,
+                "SupportFovCropCameras": [
+                    23
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524547,
+                        "dataSpace": 146931712,
+                        "isRemosaic": true
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36868,
+                "MialgoOpMode": 36868,
+                "RoleIds": [
+                    21,
+                    23,
+                    1
+                ],
+                "Signature": "SuperHD",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 36,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 1521,
+                "SupportFovCropCameras": [
+                    23
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524547,
+                        "dataSpace": 146931712,
+                        "isRemosaic": true
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36871,
+                "MialgoOpMode": 36871,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "ManualSuperHD",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 36,
+                "FlushWaitTimeMs": [
+                    700,
+                    4000
+                ],
+                "FeatureMask": 1,
+                "SupportFovCropCameras": [
+                    23
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524547,
+                        "dataSpace": 146931712,
+                        "isRemosaic": true
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36871,
+                "MialgoOpMode": 36871,
+                "RoleIds": [
+                    21,
+                    23,
+                    1
+                ],
+                "Signature": "ManualSuperHD",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 36,
+                "FlushWaitTimeMs": [
+                    700,
+                    4000
+                ],
+                "FeatureMask": 1,
+                "SupportFovCropCameras": [
+                    23
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524547,
+                        "dataSpace": 146931712,
+                        "isRemosaic": true
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36875,
+                "MialgoOpMode": 36875,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "UltraRaw",
+                "BufferLimitCnt": 10,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 38,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 1488,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 1.33,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "ratio": 1.33,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 324,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36875,
+                "MialgoOpMode": 36875,
+                "RoleIds": [
+                    20,
+                    21,
+                    23
+                ],
+                "Signature": "UltraRaw",
+                "BufferLimitCnt": 10,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 38,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 1488,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 1.33,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36876,
+                "MialgoOpMode": 36876,
+                "RoleIds": [
+                    0,
+                    20,
+                    21,
+                    23
+                ],
+                "Signature": "50MUltraRaw",
+                "BufferLimitCnt": 1,
+                "VendorSnapshotBufferQueueSize": 6,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 1024,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 1.33,
+                        "isPhysicalStream": false,
+                        "format": 37,
+                        "usage": 3,
+                        "stream_use_case": 524547,
+                        "dataSpace": 146931712,
+                        "isRemosaic": true
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36877,
+                "MialgoOpMode": 36877,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "ManualRaw",
+                "BufferLimitCnt": 1,
+                "minZSLQLength": 6,
+                "VendorSnapshotBufferQueueSize": 20,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 2048,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 1.33,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 32,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36877,
+                "MialgoOpMode": 36877,
+                "RoleIds": [
+                    20,
+                    21,
+                    23
+                ],
+                "Signature": "ManualRaw",
+                "BufferLimitCnt": 1,
+                "minZSLQLength": 6,
+                "VendorSnapshotBufferQueueSize": 20,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 2048,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 1.33,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 32,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36878,
+                "MialgoOpMode": 36878,
+                "RoleIds": [
+                    0,
+                    20,
+                    21,
+                    23
+                ],
+                "Signature": "ManualHdRaw",
+                "BufferLimitCnt": 1,
+                "VendorSnapshotBufferQueueSize": 6,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 2048,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 1.33,
+                        "isPhysicalStream": false,
+                        "format": 32,
+                        "usage": 3,
+                        "stream_use_case": 524547,
+                        "dataSpace": 146931712,
+                        "isRemosaic": true
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36872,
+                "MialgoOpMode": 36872,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "Professional",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 36,
+                "FlushWaitTimeMs": [
+                    700,
+                    4000
+                ],
+                "FeatureMask": 131073,
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 324,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36872,
+                "MialgoOpMode": 36872,
+                "RoleIds": [
+                    21,
+                    23
+                ],
+                "Signature": "Professional",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 36,
+                "FlushWaitTimeMs": [
+                    700,
+                    4000
+                ],
+                "FeatureMask": 131073,
+                "SupportFovCropCameras": [
+                    23
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36869,
+                "MialgoOpMode": 32773,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "Single",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 24,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 1,
+                "SupportFovCropCameras": [
+                    23
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 36869,
+                "MialgoOpMode": 32773,
+                "RoleIds": [
+                    21,
+                    22,
+                    23
+                ],
+                "Signature": "Single",
+                "BufferLimitCnt": 8,
+                "minZSLQLength": 9,
+                "VendorSnapshotBufferQueueSize": 24,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "FeatureMask": 131073,
+                "SupportFovCropCameras": [
+                    23
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "isZSL": true,
+                        "format": 37,
+                        "usage": 3,
+                        "dataSpace": 146931712,
+                        "stream_use_case": 0,
+                        "isUltraHDR": true
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32793,
+                "MialgoOpMode": 32793,
+                "RoleIds": [
+                    1
+                ],
+                "Signature": "FrontBeautyVideo",
+                "BufferLimitCnt": 12,
+                "VendorSnapshotBufferQueueSize": 30,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 259,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32793,
+                "MialgoOpMode": 32793,
+                "RoleIds": [
+                    60,
+                    0,
+                    21,
+                    23
+                ],
+                "Signature": "RearMagicWandVideo",
+                "BufferLimitCnt": 12,
+                "VendorSnapshotBufferQueueSize": 30,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 259,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32777,
+                "MialgoOpMode": 32777,
+                "RoleIds": [
+                    1
+                ],
+                "Signature": "FrontDualBeautyVideo",
+                "BufferLimitCnt": 12,
+                "VendorSnapshotBufferQueueSize": 30,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 259,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32772,
+                "MialgoOpMode": 32772,
+                "RoleIds": [
+                    60,
+                    0,
+                    21,
+                    23,
+                    1
+                ],
+                "Signature": "Video",
+                "BufferLimitCnt": 12,
+                "VendorSnapshotBufferQueueSize": 50,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 260
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 34,
+                        "usage": 1342374656,
+                        "stream_prop": 23,
+                        "dataSpace": 260
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "dataSpace": 260,
+                        "stream_prop": 23,
+                        "isDisVideoRecord": true
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32772,
+                "MialgoOpMode": 32772,
+                "RoleIds": [
+                    60,
+                    0,
+                    21,
+                    23,
+                    1
+                ],
+                "Signature": "Video",
+                "BufferLimitCnt": 12,
+                "VideoSenceType": 13,
+                "VendorSnapshotBufferQueueSize": 50,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 260
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 34,
+                        "usage": 268501760,
+                        "dataSpace": 260,
+                        "stream_prop": 23,
+                        "stream_use_case": 3
+                    },
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "dataSpace": 260,
+                        "stream_prop": 23,
+                        "isDisVideoRecord": true
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32781,
+                "MialgoOpMode": 32781,
+                "RoleIds": [
+                    60,
+                    0,
+                    21,
+                    23,
+                    1
+                ],
+                "Signature": "SuperEISVideo",
+                "BufferLimitCnt": 12,
+                "VendorSnapshotBufferQueueSize": 30,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 256,
+                        "stream_prop": 17,
+                        "dataSpace": 0
+                    }
+                ]
+            },
+            {
+                "CameraUser": 0,
+                "VendorOpMode": 32819,
+                "MialgoOpMode": 32819,
+                "RoleIds": [
+                    0
+                ],
+                "VideoSenceType": 6,
+                "Signature": "Cinelook",
+                "BufferLimitCnt": 12,
+                "VendorSnapshotBufferQueueSize": 30,
+                "FlushWaitTimeMs": [
+                    4000,
+                    4000
+                ],
+                "StreamConfig": [
+                    {
+                        "ratio": 0.0,
+                        "isPhysicalStream": false,
+                        "format": 54,
+                        "usage": 259,
+                        "stream_prop": 17,
+                        "dataSpace": 168165376,
+                        "dynamicRangeProfile": 2
+                    }
+                ]
+            },
+            {
+                "CameraUser": 1,
+                "VendorOpMode": 36880,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "SdkNormal",
+                "StreamConfig": [
+                    {
+                        "ratio": 0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "ratio": 1.33,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 1,
+                "VendorOpMode": 36880,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "SdkNormal",
+                "StreamConfig": [
+                    {
+                        "ratio": 0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 1,
+                "VendorOpMode": 32778,
+                "RoleIds": [
+                    0
+                ],
+                "Signature": "SdkSupernight",
+                "StreamConfig": [
+                    {
+                        "ratio": 1.33,
+                        "isPhysicalStream": false,
+                        "format": 32,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "ratio": 0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 1,
+                "VendorOpMode": 32778,
+                "RoleIds": [
+                    1
+                ],
+                "Signature": "SdkSupernight",
+                "StreamConfig": [
+                    {
+                        "ratio": 0,
+                        "isPhysicalStream": false,
+                        "format": 35,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            },
+            {
+                "CameraUser": 1,
+                "VendorOpMode": 36864,
+                "RoleIds": [
+                    0,
+                    61,
+                    63
+                ],
+                "Signature": "SdkBokeh",
+                "StreamConfig": [
+                    {
+                        "bokehSig": 0,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "format": 35,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    },
+                    {
+                        "bokehSig": 2,
+                        "ratio": 0.0,
+                        "isPhysicalStream": true,
+                        "format": 35,
+                        "usage": 3,
+                        "dataSpace": 146931712
+                    }
+                ]
+            }
+        ]
+    }
+}

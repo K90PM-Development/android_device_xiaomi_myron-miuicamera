@@ -1,0 +1,191 @@
+From 6e1dfd8b836b82e6a26d507abadaac16e62ff94e Mon Sep 17 00:00:00 2001
+From: lolipuru <banstellazz@gmail.com>
+Date: Fri, 11 Dec 2026 02:30:15 +0700
+Subject: [PATCH 15/16] call RAW Characteristics before DngCreator
+
+fixes 50MP RAW capture, while 12.5 require separate patch
+---
+ smali/n7/y.smali                              |   4 +
+ .../android/camera/compat/RawDngCompat.smali  | 155 ++++++++++++++++++
+ 2 files changed, 159 insertions(+)
+ create mode 100644 smali_classes11/com/android/camera/compat/RawDngCompat.smali
+
+diff --git a/smali/n7/y.smali b/smali/n7/y.smali
+index 6d655f0a..9abde50b 100644
+--- a/smali/n7/y.smali
++++ b/smali/n7/y.smali
+@@ -319,6 +319,10 @@
+ 
+     :cond_3
+     :try_start_1
++    invoke-static {v0, v13, v14}, Lcom/android/camera/compat/RawDngCompat;->patchCharacteristics(Landroid/hardware/camera2/CameraCharacteristics;II)Landroid/hardware/camera2/CameraCharacteristics;
++
++    move-result-object v0
++
+     new-instance v8, Landroid/hardware/camera2/DngCreator;
+ 
+     move-object/from16 v12, v35
+diff --git a/smali_classes11/com/android/camera/compat/RawDngCompat.smali b/smali_classes11/com/android/camera/compat/RawDngCompat.smali
+new file mode 100644
+index 00000000..afcacc7a
+--- /dev/null
++++ b/smali_classes11/com/android/camera/compat/RawDngCompat.smali
+@@ -0,0 +1,155 @@
++.class public final Lcom/android/camera/compat/RawDngCompat;
++.super Ljava/lang/Object;
++.source "RawDngCompat.java"
++
++
++# static fields
++.field private static final TAG:Ljava/lang/String; = "RawDngCompat"
++
++
++# direct methods
++.method public constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static patchCharacteristics(Landroid/hardware/camera2/CameraCharacteristics;II)Landroid/hardware/camera2/CameraCharacteristics;
++    .locals 6
++
++    if-eqz p0, :cond_4
++
++    if-lez p1, :cond_4
++
++    if-gtz p2, :cond_0
++
++    goto/16 :goto_0
++
++    :cond_0
++    :try_start_0
++    sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_PIXEL_ARRAY_SIZE:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    invoke-virtual {p0, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/util/Size;
++
++    if-eqz v1, :cond_1
++
++    invoke-virtual {v1}, Landroid/util/Size;->getWidth()I
++
++    move-result v2
++
++    if-ne v2, p1, :cond_1
++
++    invoke-virtual {v1}, Landroid/util/Size;->getHeight()I
++
++    move-result v1
++
++    if-ne v1, p2, :cond_1
++
++    return-object p0
++
++    :cond_1
++    sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_PRE_CORRECTION_ACTIVE_ARRAY_SIZE:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    invoke-virtual {p0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Landroid/graphics/Rect;
++
++    if-eqz v2, :cond_2
++
++    invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
++
++    move-result v3
++
++    if-ne v3, p1, :cond_2
++
++    invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
++
++    move-result v2
++
++    if-ne v2, p2, :cond_2
++
++    return-object p0
++
++    :cond_2
++    invoke-virtual {p0}, Landroid/hardware/camera2/CameraCharacteristics;->getNativeCopy()Landroid/hardware/camera2/impl/CameraMetadataNative;
++
++    move-result-object v2
++
++    if-nez v2, :cond_3
++
++    return-object p0
++
++    :cond_3
++    new-instance v3, Landroid/hardware/camera2/impl/CameraMetadataNative;
++
++    invoke-direct {v3, v2}, Landroid/hardware/camera2/impl/CameraMetadataNative;-><init>(Landroid/hardware/camera2/impl/CameraMetadataNative;)V
++
++    new-instance v2, Landroid/util/Size;
++
++    invoke-direct {v2, p1, p2}, Landroid/util/Size;-><init>(II)V
++
++    new-instance v4, Landroid/graphics/Rect;
++
++    const/4 v5, 0x0
++
++    invoke-direct {v4, v5, v5, p1, p2}, Landroid/graphics/Rect;-><init>(IIII)V
++
++    invoke-virtual {v3, v0, v2}, Landroid/hardware/camera2/impl/CameraMetadataNative;->set(Landroid/hardware/camera2/CameraCharacteristics$Key;Ljava/lang/Object;)V
++
++    sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_ACTIVE_ARRAY_SIZE:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    invoke-virtual {v3, v0, v4}, Landroid/hardware/camera2/impl/CameraMetadataNative;->set(Landroid/hardware/camera2/CameraCharacteristics$Key;Ljava/lang/Object;)V
++
++    invoke-virtual {v3, v1, v4}, Landroid/hardware/camera2/impl/CameraMetadataNative;->set(Landroid/hardware/camera2/CameraCharacteristics$Key;Ljava/lang/Object;)V
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    const-string v1, "Patched DNG array size to "
++
++    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    const-string/jumbo v1, "x"
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "RawDngCompat"
++
++    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    new-instance v0, Landroid/hardware/camera2/CameraCharacteristics;
++
++    invoke-direct {v0, v3}, Landroid/hardware/camera2/CameraCharacteristics;-><init>(Landroid/hardware/camera2/impl/CameraMetadataNative;)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    return-object v0
++
++    :catchall_0
++    move-exception v0
++
++    const-string v1, "RawDngCompat"
++
++    const-string v2, "patchCharacteristics failed"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    :cond_4
++    :goto_0
++    return-object p0
++.end method
+-- 
+2.56.0
+

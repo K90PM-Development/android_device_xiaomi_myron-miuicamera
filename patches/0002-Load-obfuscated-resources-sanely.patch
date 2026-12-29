@@ -1,24 +1,26 @@
-From 532e43f8de74e00fcf01dddd3069d3843da08de4 Mon Sep 17 00:00:00 2001
+From b42a4a82947180f48447d3c7a045e6f5129f8065 Mon Sep 17 00:00:00 2001
 From: AdarshGrewal <adarshgrewal@gmail.com>
 Date: Wed, 3 Jun 2026 16:42:54 +0530
-Subject: [PATCH 2/5] Load obfuscated resources sanely
+Subject: [PATCH 02/16] Load obfuscated resources sanely
 
 ---
+ smali_classes4/Sf/a.smali | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/smali_classes4/Sf/a.smali b/smali_classes4/Sf/a.smali
-index 3dd0796..6e75337 100644
+index 3d25ca98..6104d010 100644
 --- a/smali_classes4/Sf/a.smali
 +++ b/smali_classes4/Sf/a.smali
-@@ -141,7 +141,7 @@
+@@ -102,7 +102,7 @@
  .end method
  
- .method public static d(Landroid/content/res/Resources;ILjava/lang/Integer;)Landroid/graphics/drawable/Drawable;
+ .method public static c(Landroid/content/res/Resources;ILjava/lang/Integer;)Landroid/graphics/drawable/Drawable;
 -    .locals 5
 +    .locals 6
  
      invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getResourceTypeName(I)Ljava/lang/String;
  
-@@ -203,6 +203,8 @@
+@@ -164,6 +164,8 @@
      move p2, v2
  
      :goto_0
@@ -27,24 +29,25 @@ index 3dd0796..6e75337 100644
      const/4 v3, 0x1
  
      invoke-virtual {p0, p1, p2, v0, v3}, Landroid/content/res/Resources;->getValueForDensity(IILandroid/util/TypedValue;Z)V
-@@ -223,9 +225,12 @@
+@@ -184,9 +186,13 @@
  
      move-result-object p2
  
 +    :try_start_resource_fallback
++
      invoke-virtual {p2, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
  
      move-result-object p2
-+    :try_end_resource_fallback
++	:try_end_resource_fallback
 +    .catch Ljava/io/FileNotFoundException; {:try_start_resource_fallback .. :try_end_resource_fallback} :catch_resource_fallback
  
      :try_start_0
-     invoke-static {p2}, LFv/o;->e(Ljava/lang/Object;)V
-@@ -282,6 +287,17 @@
+     invoke-static {p2}, LGv/n;->e(Ljava/lang/Object;)V
+@@ -243,6 +249,17 @@
  
      goto :goto_3
  
-+    :catch_resource_fallback
++	:catch_resource_fallback
 +    move-exception p2
 +
 +    const/4 p2, 0x0
@@ -59,4 +62,5 @@ index 3dd0796..6e75337 100644
      :try_start_3
      throw p0
 -- 
-2.43.0
+2.56.0
+

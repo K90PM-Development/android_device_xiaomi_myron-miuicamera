@@ -1,22 +1,25 @@
-From 8b6f6c50cc9541dc170955e36e8d52f3a9fc2e6d Mon Sep 17 00:00:00 2001
+From 4ffc686b8342c8ea19e9e0d70f9746ab9db7f21c Mon Sep 17 00:00:00 2001
 From: AdarshGrewal <adarshgrewal@gmail.com>
 Date: Sun, 7 Jun 2026 16:22:40 +0530
-Subject: [PATCH 4/5] Stop setting NAL length-prefixed encoder output
+Subject: [PATCH 04/16] Stop setting NAL length-prefixed encoder output
 
 ---
+ smali_classes11/tq/f.smali | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/smali_classes11/sq/e.smali b/smali_classes11/sq/e.smali
-index e378d5a..0a817be 100644
---- a/smali_classes11/sq/e.smali
-+++ b/smali_classes11/sq/e.smali
-@@ -800,7 +800,7 @@
+diff --git a/smali_classes11/tq/f.smali b/smali_classes11/tq/f.smali
+index 88fd6abb..b920a85b 100644
+--- a/smali_classes11/tq/f.smali
++++ b/smali_classes11/tq/f.smali
+@@ -654,7 +654,7 @@
+     :goto_6
+     sget-object v9, Ltq/h;->f0:Ljava/lang/String;
  
-     iget-boolean v7, v3, Lsq/o;->x:Z
+-    if-nez v9, :cond_17
++    goto :cond_17
  
--    if-eqz v7, :cond_1e
-+    goto :cond_1e
- 
-     iget v7, v3, Lsq/o;->l:I
+     const-string v9, "ro.media.recorder-max-base-layer-fps"
  
 -- 
-2.43.0
+2.56.0
+

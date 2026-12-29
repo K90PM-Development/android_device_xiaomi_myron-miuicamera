@@ -1,0 +1,136 @@
+From 7a3296f849120b612ed797955ca940dfeb3834b1 Mon Sep 17 00:00:00 2001
+From: lolipuru <banstellazz@gmail.com>
+Date: Fri, 11 Dec 2026 02:30:37 +0700
+Subject: [PATCH 16/16] advertise fastshot for myron
+
+---
+ smali/x6/d.smali                              | 10 ++
+ .../android/camera/compat/MyronLeica.smali    | 94 +++++++++++++++++++
+ 2 files changed, 104 insertions(+)
+
+diff --git a/smali/x6/d.smali b/smali/x6/d.smali
+index 5a135391..1b5fef09 100644
+--- a/smali/x6/d.smali
++++ b/smali/x6/d.smali
+@@ -2454,6 +2454,16 @@
+ 
+     if-ne v0, v2, :cond_1
+ 
++    iget-object v0, p0, Lx6/d;->h:Landroid/util/SparseIntArray;
++
++    const/16 v3, 0x3c
++
++    invoke-virtual {v0, v3, v2}, Landroid/util/SparseIntArray;->get(II)I
++
++    move-result v0
++
++    if-ne v0, v2, :cond_1
++
+     const-string v2, "Camera2CompatAdapterRole"
+ 
+     const-string v3, "Warning: getAuxCameraId(): #init() failed, roleId=65"
+diff --git a/smali_classes11/com/android/camera/compat/MyronLeica.smali b/smali_classes11/com/android/camera/compat/MyronLeica.smali
+index 0e6b0b33..7b5f1df0 100644
+--- a/smali_classes11/com/android/camera/compat/MyronLeica.smali
++++ b/smali_classes11/com/android/camera/compat/MyronLeica.smali
+@@ -1681,3 +1681,97 @@
+ 
+     return p0
+ .end method
++
++.method public final M3()Z
++    .locals 0
++
++    const/4 p0, 0x1
++
++    return p0
++.end method
++
++.method public final F()I
++    .locals 0
++
++    const/4 p0, 0x2
++
++    return p0
++.end method
++
++.method public final t1()Landroid/util/SparseArray;
++    .locals 9
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "()",
++            "Landroid/util/SparseArray<",
++            "LVe/b;",
++            ">;"
++        }
++    .end annotation
++
++    new-instance p0, Landroid/util/SparseArray;
++
++    const/4 v0, 0x1
++
++    invoke-direct {p0, v0}, Landroid/util/SparseArray;-><init>(I)V
++
++    new-instance v0, LVe/b;
++
++    invoke-direct {v0}, LVe/b;-><init>()V
++
++    new-instance v1, LVe/b;
++
++    const/high16 v2, 0x420c0000    # 35.0f
++
++    const/high16 v3, 0x41b80000    # 23.0f
++
++    const/4 v4, 0x3
++
++    invoke-direct {v1, v2, v3, v3, v4}, LVe/b;-><init>(FFFI)V
++
++    new-instance v2, LVe/b;
++
++    const/high16 v5, 0x42480000    # 50.0f
++
++    const/high16 v6, 0x42380000    # 46.0f
++
++    const/4 v7, 0x2
++
++    invoke-direct {v2, v5, v6, v3, v7}, LVe/b;-><init>(FFFI)V
++
++    new-instance v5, LVe/b;
++
++    const/high16 v8, 0x42960000    # 75.0f
++
++    invoke-direct {v5, v8, v6, v3, v7}, LVe/b;-><init>(FFFI)V
++
++    new-instance v6, LVe/b;
++
++    const/high16 v7, 0x43070000    # 135.0f
++
++    const/high16 v8, 0x42e60000    # 115.0f
++
++    invoke-direct {v6, v7, v8, v3, v4}, LVe/b;-><init>(FFFI)V
++
++    const/16 v3, 0x1c
++
++    invoke-virtual {p0, v3, v0}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
++
++    const/16 v0, 0x23
++
++    invoke-virtual {p0, v0, v1}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
++
++    const/16 v0, 0x32
++
++    invoke-virtual {p0, v0, v2}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
++
++    const/16 v0, 0x4b
++
++    invoke-virtual {p0, v0, v5}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
++
++    const/16 v0, 0x87
++
++    invoke-virtual {p0, v0, v6}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
++
++    return-object p0
++.end method
+-- 
+2.56.0
+

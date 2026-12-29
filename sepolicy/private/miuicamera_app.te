@@ -12,3 +12,6 @@ allow miuicamera_app ashmem_libcutils_device:chr_file open;
 
 # Qigsaw loads plugin libraries from app data.
 allow miuicamera_app app_data_file:file execute;
+
+# MiuiCamera tries to save a MiPush tag in persist.sys.*; it is not needed.
+dontaudit miuicamera_app system_prop:property_service set;

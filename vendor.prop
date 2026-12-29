@@ -1,2 +1,24 @@
+# Camera
+ro.hardware.camera=xiaomi
+
 # Framework allowlists
 persist.vendor.camera.privapp.list=com.android.camera,org.lineageos.aperture
+
+# Logging
+log.tag.CAMBIGDATOPTLOG=W
+log.tag.CamX=E
+log.tag.CameraMetadataJV=E
+log.tag.CameraOptStub_PerflockAdapter=I
+log.tag.CameraOpt_Native=E
+log.tag.CandySDK=W
+log.tag.Chi=E
+log.tag.DocCamera=W
+log.tag.EcoEngine=W
+log.tag.PowerDataCapture=I
+log.tag.ReduceFrameRate=I
+log.tag.cameraopt_ThreadManager=I
+log.tag.cameraopt_perception=I
+log.tag.mialgo_basic=I
+log.tag.mialgo_rfs_api=I
+log.tag.midlhook=W
+log.tag.vendor.qti.camera.provider-service_64=W
