@@ -3,7 +3,7 @@
 # re-extracting keeps them instead of taking them from another global or
 # Chinese build. Their source is the same pudding build unless noted.
 
-product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk|5d9b5af211ea9cc602cc01390e8aa316dd437d29|9a8c21f5dd14ddbdd8837a09f429a455c3957d40
+product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk|5d9b5af211ea9cc602cc01390e8aa316dd437d29|26398e5dec0587b3b19e2cbbd473b78128f0d2ba
 system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so|5e9dc8eb6cd38364d0771f36b69acc483182550f|c013361ab5682d7329e9b8c6ad6f44710c0c3298
 system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so|0f7946b2d10ff7aa6693943a51a406804bb9c0c4|9e8dbbd70f59c0512365aeaaf79c57bf35b9675d
 system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so|a3309b34505ea7eb72738efc409e11c88e95db1c|1c95b69e1e47ea2d5f78a111cac9f8ac75271e81
