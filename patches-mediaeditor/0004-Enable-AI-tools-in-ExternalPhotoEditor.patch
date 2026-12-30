@@ -1,0 +1,99 @@
+From fe1985ab29207638d9c8f99510199910c10d70c9 Mon Sep 17 00:00:00 2001
+From: NullCode1337 <nullcode@lineageos.org>
+Date: Wed, 30 Dec 2026 08:06:17 +0600
+Subject: [PATCH 4/4] Enable AI tools in ExternalPhotoEditor
+
+ExternalPhotoEditor runs in the com.miui.mediaeditor:photo_editor process,
+where ge.c.d() returns true. Five feature gates disable AI Erase (gx.a.c),
+AI Sky (cx.c0.a), AI Beautify (cx.f.a), Portrait Color (cx.a0.a), and
+AI Auto Crop (w20.u.f.a) in that process even when the on-device plugins
+are downloaded.
+
+Bypass the ge.c.d() check at those five call sites while keeping ge.c.d()
+itself intact for PhotoEditor.java (EditorOriginHandler mode 2).
+---
+ smali_classes2/cx/a0.smali     | 4 +---
+ smali_classes2/cx/c0$a.smali   | 4 +---
+ smali_classes2/cx/f.smali      | 4 +---
+ smali_classes2/gx/a.smali      | 4 +---
+ smali_classes2/w20/u$f$a.smali | 4 +---
+ 5 files changed, 5 insertions(+), 15 deletions(-)
+
+diff --git a/smali_classes2/cx/a0.smali b/smali_classes2/cx/a0.smali
+index f626bae..40dd47b 100644
+--- a/smali_classes2/cx/a0.smali
++++ b/smali_classes2/cx/a0.smali
+@@ -2595,9 +2595,7 @@
+ .method public static a()Z
+     .locals 7
+ 
+-    invoke-static {}, Lge/c;->d()Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     const/4 v1, 0x0
+ 
+diff --git a/smali_classes2/cx/c0$a.smali b/smali_classes2/cx/c0$a.smali
+index 79d9dea..2b60a3a 100644
+--- a/smali_classes2/cx/c0$a.smali
++++ b/smali_classes2/cx/c0$a.smali
+@@ -27,9 +27,7 @@
+ .method public final b()Ljava/lang/Object;
+     .locals 4
+ 
+-    invoke-static {}, Lge/c;->d()Z
+-
+-    move-result p0
++    const/4 p0, 0x0
+ 
+     if-eqz p0, :cond_0
+ 
+diff --git a/smali_classes2/cx/f.smali b/smali_classes2/cx/f.smali
+index 0b40890..967d93e 100644
+--- a/smali_classes2/cx/f.smali
++++ b/smali_classes2/cx/f.smali
+@@ -21,9 +21,7 @@
+ .method public static final a()Z
+     .locals 3
+ 
+-    invoke-static {}, Lge/c;->d()Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     const/4 v1, 0x0
+ 
+diff --git a/smali_classes2/gx/a.smali b/smali_classes2/gx/a.smali
+index 6707c32..7294fc2 100644
+--- a/smali_classes2/gx/a.smali
++++ b/smali_classes2/gx/a.smali
+@@ -188,9 +188,7 @@
+ .method public static final c()Z
+     .locals 7
+ 
+-    invoke-static {}, Lge/c;->d()Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     const/4 v1, 0x0
+ 
+diff --git a/smali_classes2/w20/u$f$a.smali b/smali_classes2/w20/u$f$a.smali
+index 2f26e4c..a708ba9 100644
+--- a/smali_classes2/w20/u$f$a.smali
++++ b/smali_classes2/w20/u$f$a.smali
+@@ -67,9 +67,7 @@
+ 
+     iget-object p0, p0, Lw20/u$f$a;->a:Lw20/u;
+ 
+-    invoke-static {}, Lge/c;->d()Z
+-
+-    move-result p2
++    const/4 p2, 0x0
+ 
+     if-nez p2, :cond_0
+ 
+-- 
+2.56.1
+
