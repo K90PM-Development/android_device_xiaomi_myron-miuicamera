@@ -1,0 +1,102 @@
+From 18d68e06686edb42e98c6952e130213387490d7f Mon Sep 17 00:00:00 2001
+From: davidferguss <175366074+davidferguss@users.noreply.github.com>
+Date: Tue, 29 Dec 2026 09:12:03 -0500
+Subject: [PATCH 3/3] Keep the AI tools on the device on myron
+
+The list of AI modules that the editor downloads from Xiaomi turns the
+"edgecloud" ones on for popsicle, the device it now sees on myron. The
+eraser and the cutout then switch to their Pro versions, which run in
+Xiaomi's cloud and ask for a Xiaomi account. AOSP has none.
+
+Leave those modules out on myron, both when a module is created and when
+the downloaded list updates it. The editor falls back to the models that
+run on the device, the ones vili gets, and no longer asks for an account.
+---
+ smali_classes2/ds/f.smali                     | 11 ++++++++
+ smali_classes2/ds/j.smali                     |  9 +++++++
+ .../miui/mediaeditor/compat/MyronLeica.smali  | 27 +++++++++++++++++++
+ 3 files changed, 47 insertions(+)
+
+diff --git a/smali_classes2/ds/f.smali b/smali_classes2/ds/f.smali
+index 03678428..503e199f 100644
+--- a/smali_classes2/ds/f.smali
++++ b/smali_classes2/ds/f.smali
+@@ -660,6 +660,17 @@
+ 
+     const/4 v3, 0x1
+ 
++    iget-object v13, v11, Lds/j;->a:Lds/i$a;
++
++    if-eqz v13, :cond_myron_0
++
++    iget-object v13, v13, Lds/i$a;->a:Ljava/lang/String;
++
++    invoke-static {v13, v3}, Lcom/miui/mediaeditor/compat/MyronLeica;->offersAiModule(Ljava/lang/String;Z)Z
++
++    move-result v3
++
++    :cond_myron_0
+     iput-boolean v3, v11, Lds/j;->g:Z
+ 
+     iget-object v3, v0, Ljq/e0;->a:Ljava/lang/String;
+diff --git a/smali_classes2/ds/j.smali b/smali_classes2/ds/j.smali
+index 6b676f00..72ff9bdf 100644
+--- a/smali_classes2/ds/j.smali
++++ b/smali_classes2/ds/j.smali
+@@ -145,6 +145,15 @@
+     iput-boolean v2, p0, Lds/j;->f:Z
+ 
+     .line 12
++    if-eqz p1, :cond_myron_0
++
++    iget-object v1, p1, Lds/i$a;->a:Ljava/lang/String;
++
++    invoke-static {v1, p6}, Lcom/miui/mediaeditor/compat/MyronLeica;->offersAiModule(Ljava/lang/String;Z)Z
++
++    move-result p6
++
++    :cond_myron_0
+     iput-boolean p6, p0, Lds/j;->g:Z
+ 
+     .line 13
+diff --git a/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali b/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali
+index fcba9b4c..e09b4ebe 100644
+--- a/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali
++++ b/smali_classes3/com/miui/mediaeditor/compat/MyronLeica.smali
+@@ -104,6 +104,33 @@
+     return-object v0
+ .end method
+ 
++# The tools that run in Xiaomi's cloud ask for a Xiaomi account, which AOSP
++# cannot provide, and both the editor and the list it downloads turn them on
++# for popsicle. Leave them out on myron, so that the eraser and the cutout use
++# the models on the device, as they do on vili.
++.method public static offersAiModule(Ljava/lang/String;Z)Z
++    .locals 1
++
++    sget-boolean v0, Lcom/miui/mediaeditor/compat/MyronLeica;->sIsMyron:Z
++
++    if-eqz v0, :cond_0
++
++    if-eqz p0, :cond_0
++
++    const-string v0, "edgecloud"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
++    const/4 p1, 0x0
++
++    :cond_0
++    return p1
++.end method
++
+ .method public static init()V
+     .locals 0
+ 
+-- 
+2.98.0
+

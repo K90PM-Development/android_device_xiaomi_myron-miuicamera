@@ -10,8 +10,9 @@ system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client
 system_ext/lib64/vendor.xiaomi.hardware.campostproc@1.0.so:system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so
 
 # Media editor, from Xiaomi 17T Pro global (warhol) OS4.0.6.0.XPSMIXM. It is a
-# data-app on stock; here it is patched to offer its Leica tools on myron.
-product/data-app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk:system/app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk|dfa52c112593cd7960ea841d4b90f2f2eeef847b|0483d8f44679d942506744b028be3fd7d1ec98da
+# data-app on stock; here it is patched to offer its Leica tools on myron and
+# to keep its AI tools on the device.
+product/data-app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk:system/app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk|dfa52c112593cd7960ea841d4b90f2f2eeef847b|7e3c679682231407984a87d65ae321f53aabb20a
 
 # micloud-sdk library, required by the media editor. From warhol global
 # OS4.0.6.0.XPSMIXM; myron global OS4.0.4.0.XPMMIXM ships the same file.

@@ -119,7 +119,8 @@ blob_fixups: blob_fixups_user_type = {
         .call(sort_zip_entries, need_tmp_dir=False),
     # Pinned: Xiaomi 17T Pro global (warhol) OS4.0.6.0.XPSMIXM. Report popsicle
     # as Build.DEVICE and the global mod_device inside the editor, so that it
-    # offers its Leica watermarks and filters.
+    # offers its Leica watermarks and filters, and leave out the AI tools that
+    # need Xiaomi's cloud.
     'system/app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk': blob_fixup()
         .apktool_patch('patches-mediaeditor')
         .call(sort_zip_entries, need_tmp_dir=False),

@@ -1,0 +1,3 @@
+# The Xiaomi media editor (target SDK 36) downloads its AI libraries and loads
+# them from its data directory.
+allow platform_app_36 app_data_file:file execute;
